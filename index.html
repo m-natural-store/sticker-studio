@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b1f44" />
+  <title>M-NATURAL • Pouch Sticker & Packaging Studio</title>
+  <style>
+    :root {
+      --navy-950: #061229;
+      --navy-900: #0b1f44;
+      --navy-800: #132f63;
+      --gold-600: #9a6e1c;
+      --gold-500: #d4af37;
+      --gold-400: #e7c65a;
+      --gold-100: #fbf5e0;
+      --cream-bg: #faf7ef;
+      --green-leaf: #4c9a2a;
+      --green-dark: #2e6f18;
+      --bg-canvas: #eef1f5;
+      --surface: #ffffff;
+      --border: #d8dee9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    /* TOP HEADER */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-900));
+      color: #fff;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--gold-500);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--gold-400);
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .queue-pill {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(11, 31, 68, 0.06);
+      width: 100%;
+    }
+    .card-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* STICKER TYPE 2x2 GRID */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .type-btn {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+      width: 100%;
+    }
+    .type-btn.active {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      border-color: var(--gold-500);
+      color: #fff;
+    }
+    .type-btn .t-name {
+      font-size: 12px;
+      font-weight: 700;
+      display: block;
+    }
+    .type-btn .t-dim {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .type-btn.active .t-dim {
+      color: var(--gold-400);
+    }
+
+    /* PREVIEW STAGE */
+    .preview-stage {
+      background-color: #e5e7eb;
+      background-image:
+        linear-gradient(45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(-45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #d1d5db 75%),
+        linear-gradient(-45deg, transparent 75%, #d1d5db 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      border-radius: 12px;
+      padding: 16px 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      min-height: 250px;
+      width: 100%;
+    }
+
+    /* STICKER DESIGNS */
+    .sticker-box {
+      background: var(--cream-bg);
+      border: 2.5px solid var(--gold-500);
+      box-shadow: inset 0 0 0 2px var(--navy-900), 0 8px 20px rgba(0,0,0,0.18);
+      border-radius: 10px;
+      color: var(--navy-900);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* 1. FRONT SQUARE (60x60mm scaled cleanly for mobile) */
+    .sticker-front {
+      width: 245px;
+      height: 245px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+
+    /* 2. WEIGHT BADGE (42x28mm scaled) */
+    .sticker-weight {
+      width: 220px;
+      height: 145px;
+      padding: 10px 12px;
+      text-align: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* 3. BACK FSSAI (85x65mm scaled) */
+    .sticker-back {
+      width: 100%;
+      max-width: 310px;
+      min-height: 235px;
+      padding: 10px 11px;
+      text-align: left;
+      font-size: 9.5px;
+    }
+
+    /* 4. ALL-IN-ONE (75x110mm scaled) */
+    .sticker-all {
+      width: 265px;
+      min-height: 365px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .cat-pill {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .veg-mark {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #15803d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .veg-dot {
+      width: 7px;
+      height: 7px;
+      background: #15803d;
+      border-radius: 50%;
+    }
+
+    /* EXACT M-NATURAL BRAND LOCKUP */
+    .logo-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0;
+    }
+    .custom-logo-img {
+      max-height: 68px;
+      max-width: 160px;
+      object-fit: contain;
+      display: none;
+    }
+    .brand-wordmark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #8f651d;
+      line-height: 1.1;
+      margin-top: 1px;
+    }
+    .brand-since {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #8f651d;
+      margin-top: 1px;
+    }
+    .brand-tagline {
+      font-size: 6.5px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      color: #8f651d;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .prod-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--navy-950);
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .prod-sub {
+      font-size: 9.5px;
+      font-style: italic;
+      color: #334155;
+      margin-top: 2px;
+    }
+    .bottom-ribbon {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      width: 100%;
+    }
+
+    /* ACTION BUTTONS */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      width: 100%;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+    }
+    .btn-gold {
+      background: var(--gold-400);
+      color: var(--navy-950);
+    }
+    .btn-navy {
+      background: var(--navy-900);
+      color: #fff;
+    }
+    .btn-green {
+      background: #15803d;
+      color: #fff;
+      grid-column: span 2;
+    }
+
+    /* STEP TABS (2x2 GRID - NO HORIZONTAL OVERFLOW) */
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+    .tab-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--navy-900);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+    }
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      border-color: var(--navy-900);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* PRESET CHIPS (WRAPPING GRID) */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    .preset-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+      text-align: center;
+    }
+    .preset-chip.active {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+    }
+
+    /* FORM INPUTS */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      background: #fff;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy-900);
+    }
+
+    .logo-upload-box {
+      background: var(--gold-100);
+      border: 1.5px dashed var(--gold-600);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* NUTRI TABLE IN STICKER */
+    .nutri-mini {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0;
+      font-size: 8.5px;
+    }
+    .nutri-mini th, .nutri-mini td {
+      border: 1px solid #94a3b8;
+      padding: 2px 4px;
+    }
+    .nutri-mini th {
+      background: var(--navy-900);
+      color: #fff;
+    }
+
+    /* PRINT A4 SHEET AREA */
+    #printArea {
+      display: none;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 6mm;
+        padding: 8mm;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 210mm;
+        background: #fff;
+      }
+      .sticker-box {
+        box-shadow: inset 0 0 0 1.5px var(--navy-900) !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <div class="brand-title">M-NATURAL STUDIO</div>
+        <div class="brand-sub">Since 1976 • Mobile Pouch Sticker Machine</div>
+      </div>
+      <div class="queue-pill" id="queueCount">A4 Queue: 0</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. SELECT STICKER TYPE -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. Sticker Type & Size</span>
+        <span id="activeSizeLabel" style="color:var(--gold-600);">60 × 60 mm</span>
+      </div>
+      <div class="type-grid">
+        <button class="type-btn active" onclick="setStickerType('front', this)">
+          <span class="t-name">1. Front Square</span>
+          <span class="t-dim">60 × 60 mm (Brand & Item)</span>
+        </button>
+        <button class="type-btn" onclick="setStickerType('weight', this)">
+          <span class="t-name">2. Weight & M.R.P.</span>
+          <span class="t-dim">42 × 28 mm (Bottom Badge)</span>
+        </button>
+        <button class="type-btn" onclick="setStickerType('back', this)">
+          <span class="t-name">3. Back FSSAI</span>
+          <span class="t-dim">85 × 65 mm (Nutrition & Info)</span>
+        </button>
+        <button class="type-btn" onclick="setStickerType('all', this)">
+          <span class="t-name">4. All-in-One</span>
+          <span class="t-dim">75 × 110 mm (Complete Label)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. LIVE PREVIEW -->
+    <section class="card">
+      <div class="card-title">
+        <span>2. Live Sticker Preview</span>
+        <span style="color:#15803d;">● 300 DPI Ready</span>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <!-- Sticker injected dynamically -->
+      </div>
+
+      <div class="action-grid">
+        <button class="btn btn-gold" onclick="addToQueue()">+ Add to A4 Sheet</button>
+        <button class="btn btn-navy" onclick="printSheet()">Print A4 Sheet</button>
+        <button class="btn btn-green" onclick="clearQueue()">Clear A4 Print Queue</button>
+      </div>
+    </section>
+
+    <!-- 3. CUSTOMIZATION CONTROLS -->
+    <section class="card">
+      <div class="tabs-grid">
+        <button class="tab-btn active" onclick="openTab('tabProduct', this)">1. Product & Weight</button>
+        <button class="tab-btn" onclick="openTab('tabFssai', this)">2. FSSAI & Address</button>
+        <button class="tab-btn" onclick="openTab('tabNutri', this)">3. Nutrition Facts</button>
+        <button class="tab-btn" onclick="openTab('tabLogo', this)">4. Logo & Size</button>
+      </div>
+
+      <!-- TAB 1: PRODUCT & WEIGHT -->
+      <div class="tab-panel active" id="tabProduct">
+        <div class="field">
+          <label>Quick Product Presets</label>
+          <div class="preset-grid">
+            <button class="preset-chip active" onclick="applyPreset('raisins', this)">Seedless Raisins</button>
+            <button class="preset-chip" onclick="applyPreset('almonds', this)">California Almonds</button>
+            <button class="preset-chip" onclick="applyPreset('cashews', this)">Whole Cashews W240</button>
+            <button class="preset-chip" onclick="applyPreset('turmeric', this)">Salem Turmeric</button>
+            <button class="preset-chip" onclick="applyPreset('chilli', this)">Kashmiri Red Chilli</button>
+            <button class="preset-chip" onclick="applyPreset('coriander', this)">Coriander Powder</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Category Badge</label>
+            <input type="text" id="inCategory" value="DRY FRUITS & NUTS" oninput="renderSticker()" />
+          </div>
+          <div class="field">
+            <label>Bottom Highlight</label>
+            <input type="text" id="inRibbon" value="NO SULPHUR • HAND-SORTED" oninput="renderSticker()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Product Name</label>
+          <input type="text" id="inTitle" value="PREMIUM SEEDLESS RAISINS" oninput="renderSticker()" />
+        </div>
+
+        <div class="field">
+          <label>Subtitle / Grade</label>
+          <input type="text" id="inSubtitle" value="Shade-Dried Sonaka Kishmish" oninput="renderSticker()" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Net Weight</label>
+            <select id="inWeight" onchange="calcUnitPrice()">
+              <option value="100">100 g</option>
+              <option value="200">200 g</option>
+              <option value="250" selected>250 g</option>
+              <option value="500">500 g</option>
+              <option value="1000">1 kg (1000 g)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>M.R.P. (₹ Incl. Taxes)</label>
+            <input type="number" id="inMrp" value="145" oninput="calcUnitPrice()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Auto Unit Price (Per Gram)</label>
+          <input type="text" id="inUnitPrice" value="₹0.58 / g" readonly style="background:#f1f5f9; font-weight:700;" />
+        </div>
+      </div>
+
+      <!-- TAB 2: FSSAI & ADDRESS -->
+      <div class="tab-panel" id="tabFssai">
+        <div class="field-row">
+          <div class="field">
+            <label>FSSAI License No.</label>
+            <input type="text" id="inFssai" value="13326001000XXX" oninput="renderSticker()" />
+          </div>
+          <div class="field">
+            <label>Batch No.</label>
+            <input type="text" id="inBatch" value="MN-2612A" oninput="renderSticker()" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Packed Date</label>
+            <input type="text" id="inPkd" value="DEC 2026" oninput="renderSticker()" />
+          </div>
+          <div class="field">
+            <label>Best Before</label>
+            <input type="text" id="inExp" value="9 MONTHS FROM PKD" oninput="renderSticker()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Ingredients</label>
+          <input type="text" id="inIngredients" value="100% Natural Seedless Green Raisins (Kishmish)." oninput="renderSticker()" />
+        </div>
+
+        <div class="field">
+          <label>Allergen & Storage Info</label>
+          <input type="text" id="inStorage" value="Packed in facility handling tree nuts. Store in cool, dry airtight container." oninput="renderSticker()" />
+        </div>
+
+        <div class="field">
+          <label>Packed & Marketed By (Editable Address)</label>
+          <textarea id="inAddress" rows="2" oninput="renderSticker()">M-NATURAL FOODS, Seelampur, Delhi - 110053 | Care: +91-98XXXXXXXX</textarea>
+        </div>
+      </div>
+
+      <!-- TAB 3: NUTRITION FACTS -->
+      <div class="tab-panel" id="tabNutri">
+        <div class="field-row">
+          <div class="field">
+            <label>Energy (kcal / 100g)</label>
+            <input type="text" id="inEnergy" value="299 kcal" oninput="renderSticker()" />
+          </div>
+          <div class="field">
+            <label>Protein (g)</label>
+            <input type="text" id="inProtein" value="3.1 g" oninput="renderSticker()" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Carbohydrates (g)</label>
+            <input type="text" id="inCarb" value="79.2 g" oninput="renderSticker()" />
+          </div>
+          <div class="field">
+            <label>Total Sugars (g)</label>
+            <input type="text" id="inSugar" value="59.2 g" oninput="renderSticker()" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Total Fat (g)</label>
+            <input type="text" id="inFat" value="0.5 g" oninput="renderSticker()" />
+          </div>
+          <div class="field">
+            <label>Dietary Fiber (g)</label>
+            <input type="text" id="inFiber" value="3.7 g" oninput="renderSticker()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: LOGO & SIZE -->
+      <div class="tab-panel" id="tabLogo">
+        <div class="logo-upload-box">
+          <label style="color:var(--navy-900); display:block; margin-bottom:6px;">Upload Your Original Logo Image (Optional)</label>
+          <input type="file" accept="image/*" onchange="handleLogoUpload(event)" style="border:none; background:transparent; padding:4px;" />
+          <button class="btn btn-navy" style="margin-top:8px; padding:7px;" onclick="resetDefaultLogo()">Use Built-in M-NATURAL Logo</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Width (mm)</label>
+            <input type="number" id="inCustomW" value="60" oninput="updateCustomDim()" />
+          </div>
+          <div class="field">
+            <label>Height (mm)</label>
+            <input type="number" id="inCustomH" value="60" oninput="updateCustomDim()" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HIDDEN PRINT CONTAINER -->
+  <div id="printArea"></div>
+
+  <script>
+    let currentType = 'front';
+    let customLogoDataUrl = null;
+    let printQueue = [];
+
+    const presets = {
+      raisins: {
+        cat: 'DRY FRUITS & NUTS',
+        title: 'PREMIUM SEEDLESS RAISINS',
+        sub: 'Shade-Dried Sonaka Kishmish',
+        ribbon: 'NO SULPHUR • HAND-SORTED',
+        ing: '100% Natural Seedless Green Raisins (Kishmish).',
+        energy: '299 kcal', protein: '3.1 g', carb: '79.2 g', sugar: '59.2 g', fat: '0.5 g', fiber: '3.7 g',
+        mrp: 145
+      },
+      almonds: {
+        cat: 'DRY FRUITS & NUTS',
+        title: 'CALIFORNIA ALMONDS',
+        sub: 'Crunchy Non-Pareil Badam Giri',
+        ribbon: '100% NATURAL • RICH IN PROTEIN',
+        ing: '100% Whole California Almonds (Badam).',
+        energy: '579 kcal', protein: '21.2 g', carb: '21.6 g', sugar: '4.4 g', fat: '49.9 g', fiber: '12.5 g',
+        mrp: 260
+      },
+      cashews: {
+        cat: 'DRY FRUITS & NUTS',
+        title: 'WHOLE CASHEWS (W240)',
+        sub: 'Jumbo Creamy Goan Kaju',
+        ribbon: 'EXPORT GRADE • FARM FRESH',
+        ing: '100% Whole Cashew Nuts (Kaju).',
+        energy: '553 kcal', protein: '18.2 g', carb: '30.2 g', sugar: '5.9 g', fat: '43.8 g', fiber: '3.3 g',
+        mrp: 290
+      },
+      turmeric: {
+        cat: 'PURE GROUND SPICES',
+        title: 'SALEM TURMERIC POWDER',
+        sub: 'High-Curcumin Haldi Powder',
+        ribbon: 'COLD GROUND • NO ADDED COLOUR',
+        ing: '100% Pure Dried Salem Turmeric Rhizomes (Haldi).',
+        energy: '312 kcal', protein: '9.7 g', carb: '67.1 g', sugar: '3.2 g', fat: '3.3 g', fiber: '22.7 g',
+        mrp: 85
+      },
+      chilli: {
+        cat: 'PURE GROUND SPICES',
+        title: 'KASHMIRI RED CHILLI',
+        sub: 'Rich Natural Colour & Mild Heat',
+        ribbon: 'STEMLESS • SUN-DRIED',
+        ing: '100% Pure Stemless Kashmiri Red Chillies (Lal Mirch).',
+        energy: '282 kcal', protein: '12.0 g', carb: '56.6 g', sugar: '7.2 g', fat: '14.3 g', fiber: '27.2 g',
+        mrp: 120
+      },
+      coriander: {
+        cat: 'PURE GROUND SPICES',
+        title: 'CORIANDER POWDER',
+        sub: 'Aromatic Green Dhaniya Powder',
+        ribbon: 'SLOW GROUND • RICH AROMA',
+        ing: '100% Pure Roasted & Ground Coriander Seeds (Dhaniya).',
+        energy: '298 kcal', protein: '12.4 g', carb: '55.0 g', sugar: '0.0 g', fat: '17.8 g', fiber: '41.9 g',
+        mrp: 75
+      }
+    };
+
+    /* EXACT SVG RECREATION OF USER'S M-NATURAL LOGO */
+    function getLogoHTML(scale = 1) {
+      if (customLogoDataUrl) {
+        return `
+          <div class="logo-lockup">
+            <img src="${customLogoDataUrl}" class="custom-logo-img" style="display:block; max-height:${Math.round(70*scale)}px;" />
+          </div>
+        `;
+      }
+      const w = Math.round(72 * scale);
+      const h = Math.round(52 * scale);
+      return `
+        <div class="logo-lockup">
+          <svg width="${w}" height="${h}" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c9a042"/>
+                <stop offset="50%" stop-color="#9e7422"/>
+                <stop offset="100%" stop-color="#d4af37"/>
+              </linearGradient>
+              <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2e6f18"/>
+                <stop offset="60%" stop-color="#4c9a2a"/>
+                <stop offset="100%" stop-color="#76ba1b"/>
+              </linearGradient>
+            </defs>
+            <!-- Classic Serif M -->
+            <path d="M16 86 L16 82 L23 80 L23 22 L15 18 L15 14 L38 14 L62 56 L86 14 L109 14 L109 18 L101 22 L101 34 C94 36 88 39 84 43 L84 31 L62 70 L39 31 L39 80 L47 82 L47 86 Z" fill="url(#goldGrad)"/>
+            <!-- Right Leg Base -->
+            <path d="M84 68 L84 80 L76 82 L76 86 L109 86 L109 82 L101 80 L101 58 C95 62 89 65 84 68 Z" fill="url(#goldGrad)"/>
+            <!-- Signature Two-Tone Sweeping Green Leaf emerging from center -->
+            <path d="M56 94 C60 66, 78 36, 124 26 C118 54, 96 64, 72 64 C64 73, 60 84, 56 94 Z" fill="url(#leafGrad)"/>
+            <!-- White Midrib Vein inside Leaf -->
+            <path d="M62 82 C72 60, 88 45, 114 33 C92 48, 76 62, 62 82 Z" fill="#faf7ef"/>
+          </svg>
+          <div class="brand-wordmark" style="font-size:${Math.round(15*scale)}px;">M-NATURAL</div>
+          <div class="brand-since" style="font-size:${Math.round(8.5*scale)}px;">Since 1976</div>
+          <div class="brand-tagline" style="font-size:${Math.round(6.2*scale)}px;">TRUST OF GENERATIONS</div>
+        </div>
+      `;
+    }
+
+    function setStickerType(type, btn) {
+      currentType = type;
+      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const dims = {
+        front: [60, 60],
+        weight: [42, 28],
+        back: [85, 65],
+        all: [75, 110]
+      };
+      document.getElementById('inCustomW').value = dims[type][0];
+      document.getElementById('inCustomH').value = dims[type][1];
+      document.getElementById('activeSizeLabel').innerText = `${dims[type][0]} × ${dims[type][1]} mm`;
+      renderSticker();
+    }
+
+    function updateCustomDim() {
+      const w = document.getElementById('inCustomW').value || 60;
+      const h = document.getElementById('inCustomH').value || 60;
+      document.getElementById('activeSizeLabel').innerText = `${w} × ${h} mm`;
+    }
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function applyPreset(key, btn) {
+      document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const p = presets[key];
+      document.getElementById('inCategory').value = p.cat;
+      document.getElementById('inTitle').value = p.title;
+      document.getElementById('inSubtitle').value = p.sub;
+      document.getElementById('inRibbon').value = p.ribbon;
+      document.getElementById('inIngredients').value = p.ing;
+      document.getElementById('inEnergy').value = p.energy;
+      document.getElementById('inProtein').value = p.protein;
+      document.getElementById('inCarb').value = p.carb;
+      document.getElementById('inSugar').value = p.sugar;
+      document.getElementById('inFat').value = p.fat;
+      document.getElementById('inFiber').value = p.fiber;
+      document.getElementById('inMrp').value = p.mrp;
+      calcUnitPrice();
+    }
+
+    function calcUnitPrice() {
+      const wt = parseFloat(document.getElementById('inWeight').value) || 250;
+      const mrp = parseFloat(document.getElementById('inMrp').value) || 0;
+      const perGram = (mrp / wt).toFixed(2);
+      document.getElementById('inUnitPrice').value = `₹${perGram} / g`;
+      renderSticker();
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        customLogoDataUrl = ev.target.result;
+        renderSticker();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultLogo() {
+      customLogoDataUrl = null;
+      renderSticker();
+    }
+
+    function getStickerHTML() {
+      const cat = document.getElementById('inCategory').value;
+      const title = document.getElementById('inTitle').value;
+      const sub = document.getElementById('inSubtitle').value;
+      const ribbon = document.getElementById('inRibbon').value;
+      const wtVal = document.getElementById('inWeight').value;
+      const wtText = wtVal === '1000' ? '1 kg' : `${wtVal} g`;
+      const mrp = document.getElementById('inMrp').value;
+      const unit = document.getElementById('inUnitPrice').value;
+
+      const fssai = document.getElementById('inFssai').value;
+      const batch = document.getElementById('inBatch').value;
+      const pkd = document.getElementById('inPkd').value;
+      const exp = document.getElementById('inExp').value;
+      const ing = document.getElementById('inIngredients').value;
+      const storage = document.getElementById('inStorage').value;
+      const addr = document.getElementById('inAddress').value;
+
+      const energy = document.getElementById('inEnergy').value;
+      const protein = document.getElementById('inProtein').value;
+      const carb = document.getElementById('inCarb').value;
+      const sugar = document.getElementById('inSugar').value;
+      const fat = document.getElementById('inFat').value;
+      const fiber = document.getElementById('inFiber').value;
+
+      if (currentType === 'front') {
+        return `
+          <div class="sticker-box sticker-front">
+            <div class="top-row">
+              <span class="cat-pill">${cat}</span>
+              <span class="veg-mark"><span class="veg-dot"></span></span>
+            </div>
+            ${getLogoHTML(0.95)}
+            <div>
+              <div class="prod-title">${title}</div>
+              <div class="prod-sub">${sub}</div>
+            </div>
+            <div class="bottom-ribbon">${ribbon}</div>
+          </div>
+        `;
+      }
+
+      if (currentType === 'weight') {
+        return `
+          <div class="sticker-box sticker-weight">
+            <div style="font-size:9px; font-weight:800; letter-spacing:1px; color:#8f651d;">M-NATURAL • SINCE 1976</div>
+            <div style="display:flex; justify-content:space-around; align-items:center; border-top:1px solid #d4af37; border-bottom:1px solid #d4af37; padding:6px 0;">
+              <div>
+                <div style="font-size:8px; font-weight:700; color:#475569;">NET WEIGHT</div>
+                <div style="font-size:18px; font-weight:900; color:#061229;">${wtText}</div>
+              </div>
+              <div style="width:1px; height:28px; background:#d4af37;"></div>
+              <div>
+                <div style="font-size:8px; font-weight:700; color:#475569;">M.R.P. (Incl. Tax)</div>
+                <div style="font-size:18px; font-weight:900; color:#061229;">₹${mrp}.00</div>
+              </div>
+            </div>
+            <div style="font-size:8.5px; font-weight:700; color:#334155;">Unit Sale Price: <strong>${unit}</strong> | Pkd: ${pkd}</div>
+          </div>
+        `;
+      }
+
+      if (currentType === 'back') {
+        return `
+          <div class="sticker-box sticker-back">
+            <div class="top-row" style="border-bottom:1px solid #d4af37; padding-bottom:4px;">
+              <strong style="font-size:10px; color:#061229;">${title}</strong>
+              <span class="veg-mark"><span class="veg-dot"></span></span>
+            </div>
+            <div style="margin-top:3px;"><strong>Ingredients:</strong> ${ing}</div>
+            <table class="nutri-mini">
+              <tr><th colspan="4">NUTRITIONAL INFORMATION (Approx. per 100g)</th></tr>
+              <tr><td>Energy: <b>${energy}</b></td><td>Protein: <b>${protein}</b></td><td>Carbs: <b>${carb}</b></td><td>Sugar: <b>${sugar}</b></td></tr>
+              <tr><td colspan="2">Total Fat: <b>${fat}</b></td><td colspan="2">Dietary Fiber: <b>${fiber}</b></td></tr>
+            </table>
+            <div style="font-size:8.5px; margin-top:2px;"><b>Storage & Allergen:</b> ${storage}</div>
+            <div style="display:flex; justify-content:space-between; background:#fbf5e0; padding:3px 5px; border-radius:4px; margin-top:3px; font-weight:700;">
+              <span>Net Wt: ${wtText}</span>
+              <span>MRP: ₹${mrp} (${unit})</span>
+            </div>
+            <div style="font-size:8px; margin-top:3px;"><b>Batch:</b> ${batch} | <b>Pkd:</b> ${pkd} | <b>Best Before:</b> ${exp}</div>
+            <div style="font-size:8px; border-top:1px dashed #94a3b8; padding-top:3px; margin-top:3px;">
+              <strong>fssai Lic. No.: ${fssai}</strong><br/>
+              <b>Packed & Marketed By:</b> ${addr}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="sticker-box sticker-all">
+          <div class="top-row">
+            <span class="cat-pill">${cat}</span>
+            <span class="veg-mark"><span class="veg-dot"></span></span>
+          </div>
+          ${getLogoHTML(0.82)}
+          <div class="prod-title" style="font-size:13px;">${title}</div>
+          <div class="prod-sub">${sub}</div>
+          <div style="display:flex; justify-content:space-around; background:#0b1f44; color:#e7c65a; padding:4px; border-radius:5px; margin:4px 0; font-size:10px; font-weight:800;">
+            <span>Net Wt: ${wtText}</span>
+            <span>MRP: ₹${mrp} (${unit})</span>
+          </div>
+          <div style="text-align:left; font-size:8px;">
+            <div><b>Ingredients:</b> ${ing}</div>
+            <table class="nutri-mini">
+              <tr><td>Energy: <b>${energy}</b></td><td>Protein: <b>${protein}</b></td></tr>
+              <tr><td>Carbs: <b>${carb}</b></td><td>Fat: <b>${fat}</b></td></tr>
+            </table>
+            <div><b>Batch:</b> ${batch} | <b>Pkd:</b> ${pkd} | <b>Exp:</b> ${exp}</div>
+            <div style="margin-top:2px;"><strong>fssai: ${fssai}</strong> | ${addr}</div>
+          </div>
+          <div class="bottom-ribbon" style="margin-top:4px;">${ribbon}</div>
+        </div>
+      `;
+    }
+
+    function renderSticker() {
+      document.getElementById('previewStage').innerHTML = getStickerHTML();
+    }
+
+    function addToQueue() {
+      printQueue.push(getStickerHTML());
+      document.getElementById('queueCount').innerText = `A4 Queue: ${printQueue.length}`;
+    }
+
+    function clearQueue() {
+      printQueue = [];
+      document.getElementById('queueCount').innerText = `A4 Queue: 0`;
+    }
+
+    function printSheet() {
+      const area = document.getElementById('printArea');
+      if (printQueue.length === 0) {
+        area.innerHTML = getStickerHTML();
+      } else {
+        area.innerHTML = printQueue.join('');
+      }
+      window.print();
+    }
+
+    renderSticker();
+  </script>
+</body>
+</html>
