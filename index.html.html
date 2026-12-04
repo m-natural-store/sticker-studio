@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b1f44" />
+  <title>M-NATURAL • Pouch Sticker & Packaging Studio</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & SYSTEM RESET (100% Self-Contained, Zero CDN, Zero Lag)
+       ========================================================================== */
+    :root {
+      --navy-950: #061229;
+      --navy-900: #0b1f44;
+      --navy-800: #132f63;
+      --gold-600: #9a6e1c;
+      --gold-500: #d4af37;
+      --gold-400: #e7c65a;
+      --gold-200: #f7e7b4;
+      --forest-800: #0f6b4e;
+      --bg-canvas: #eef1f5;
+      --surface: #ffffff;
+      --ink-950: #090d16;
+      --ink-800: #1e293b;
+      --ink-600: #475569;
+      --ink-400: #94a3b8;
+      --border-soft: #d9e0ea;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-card: 0 4px 18px rgba(11, 31, 68, 0.06);
+      --shadow-sticker: 0 16px 38px rgba(6, 18, 41, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-950);
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       2. TOP LUXURY STUDIO HEADER (Royal Navy & Metallic Gold)
+       ========================================================================== */
+    .studio-topbar {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 15px 16px 19px;
+      border-bottom: 3px solid var(--gold-500);
+      box-shadow: 0 8px 26px rgba(6, 18, 41, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emblem-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #fbf8f1;
+      border: 2px solid var(--gold-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .topbar-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 2px;
+    }
+
+    .topbar-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .topbar-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 13px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header.gold {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-header:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       3. RESPONSIVE WORKSPACE LAYOUT
+       ========================================================================== */
+    .studio-grid {
+      max-width: 1180px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .studio-grid {
+        grid-template-columns: 440px 1fr;
+      }
+      .preview-column {
+        position: sticky;
+        top: 16px;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .step-num {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* ==========================================================================
+       4. FOUR STICKER MODES & LIVE PREVIEW STAGE
+       ========================================================================== */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 440px) {
+      .modes-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .mode-btn {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 5px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--gold-500);
+      box-shadow: 0 4px 12px rgba(11, 31, 68, 0.22);
+    }
+
+    .mode-btn-title {
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .mode-btn-dim {
+      font-size: 9px;
+      font-weight: 700;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .preview-stage {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(212, 175, 55, 0.14), transparent 52%),
+        repeating-conic-gradient(#e4e8ef 0% 25%, #f4f6fa 0% 50%) 50% / 18px 18px;
+      border-radius: var(--radius-lg);
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px dashed #cbd5e1;
+      min-height: 250px;
+      overflow: hidden;
+    }
+
+    .zoom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zoom-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. STICKER RENDERING TEMPLATES (4 Specialized Pouch Modes)
+       ========================================================================== */
+    .sticker-unit {
+      --st-bg: #fbf8f1;
+      --st-accent: #0b1f44;
+      --st-border: #d4af37;
+      --st-text: #0f172a;
+      --st-accent-text: #ffffff;
+
+      background-color: var(--st-bg);
+      color: var(--st-text);
+      border: 2.5px solid var(--st-border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sticker);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      user-select: none;
+    }
+
+    .sticker-unit::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid var(--st-border);
+      border-radius: 8px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .veg-mark {
+      width: 13px;
+      height: 13px;
+      background: #ffffff;
+      border: 1.5px solid #15803d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .veg-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: #15803d;
+    }
+
+    /* --- MODE 1: FRONT BRAND SQUARE (Fits Top Golden Square Window of Pouch) --- */
+    .sticker-unit.mode-square {
+      padding: 7px 8px;
+      text-align: center;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sq-top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .sq-cat-pill {
+      background: var(--st-accent);
+      color: var(--st-accent-text);
+      border: 1px solid var(--st-border);
+      font-size: 6.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .sq-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 1px 0;
+    }
+
+    .sq-logo-wrap svg {
+      height: 62px;
+      width: auto;
+      display: block;
+    }
+
+    .sq-logo-wrap img {
+      max-height: 64px;
+      max-width: 170px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .sq-title-block {
+      width: 100%;
+      padding: 1px 2px;
+    }
+
+    .sq-main-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .sq-sub-title {
+      font-size: 7.5px;
+      font-style: italic;
+      font-weight: 700;
+      opacity: 0.86;
+      margin-top: 1px;
+    }
+
+    .sq-highlight-ribbon {
+      width: 100%;
+      background: var(--st-accent);
+      color: var(--st-border);
+      border: 1px solid var(--st-border);
+      font-size: 6.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 5px;
+      border-radius: 5px;
+    }
+
+    .sq-mini-footer {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.5px;
+      font-weight: 900;
+      padding: 1px 3px 0;
+    }
+
+    /* --- MODE 2: NET WEIGHT & PRICE BADGE (Bottom-Left Metallic Gold Badge) --- */
+    .sticker-unit.mode-weight {
+      padding: 7px 10px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-width: 3px;
+    }
+
+    .wt-badge-kicker {
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--st-border);
+      background: var(--st-accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+
+    .wt-badge-big {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+
+    .wt-badge-mrp {
+      margin-top: 3px;
+      font-size: 8px;
+      font-weight: 800;
+      opacity: 0.9;
+      border-top: 1px dashed var(--st-border);
+      padding-top: 2px;
+      width: 90%;
+    }
+
+    /* --- COMPACT NUTRITION TABLE --- */
+    .nutri-panel {
+      border: 1px solid var(--st-border);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .nutri-banner {
+      background: var(--st-accent);
+      color: var(--st-accent-text);
+      font-size: 6px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .nutri-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6px;
+      line-height: 1.15;
+      color: #0f172a;
+    }
+
+    .nutri-tbl td {
+      padding: 1.2px 3.5px;
+      border-bottom: 0.5px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .nutri-tbl tr:last-child td {
+      border-bottom: none;
+    }
+
+    .nutri-tbl td:nth-child(2),
+    .nutri-tbl td:nth-child(4) {
+      font-weight: 900;
+      text-align: right;
+      border-right: 0.5px solid rgba(15, 23, 42, 0.15);
+    }
+
+    .nutri-tbl td:last-child {
+      border-right: none;
+    }
+
+    /* --- MODE 3: BACK FSSAI & INFO LABEL (Fits Back White Rectangular Panel) --- */
+    .sticker-unit.mode-back {
+      padding: 6px 8px;
+      justify-content: space-between;
+    }
+
+    .back-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--st-border);
+      padding-bottom: 3px;
+      gap: 6px;
+    }
+
+    .back-title {
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .back-sub {
+      font-size: 6.5px;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+
+    .fssai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1.5px 5px;
+      border: 1px solid var(--st-border);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 6.5px;
+      font-weight: 900;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .back-body-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 6px;
+      align-items: start;
+      margin: 2px 0;
+    }
+
+    .kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.7px;
+      line-height: 1.24;
+    }
+
+    .kv-table td {
+      padding: 0.8px 0;
+      vertical-align: top;
+    }
+
+    .kv-table td:first-child {
+      font-weight: 800;
+      width: 42%;
+    }
+
+    .kv-table td:last-child {
+      font-weight: 900;
+    }
+
+    .legal-notes-box {
+      font-size: 5.9px;
+      line-height: 1.22;
+      background: rgba(255, 255, 255, 0.65);
+      border: 0.8px solid rgba(212, 175, 55, 0.5);
+      border-radius: 4px;
+      padding: 3px 4px;
+      margin-top: 2px;
+    }
+
+    .back-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-top: 1px dashed var(--st-border);
+      padding-top: 3px;
+      font-size: 6.2px;
+      line-height: 1.22;
+    }
+
+    .qr-mini-wrap {
+      background: #ffffff;
+      border: 1px solid var(--st-border);
+      border-radius: 5px;
+      padding: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .qr-mini-wrap svg {
+      width: 42px;
+      height: 42px;
+      display: block;
+    }
+
+    .qr-mini-lbl {
+      font-size: 5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #0b1f44;
+      margin-top: 1px;
+    }
+
+    /* --- MODE 4: COMPLETE ALL-IN-ONE LABEL --- */
+    .sticker-unit.mode-full {
+      justify-content: space-between;
+    }
+
+    .full-top-banner {
+      background: var(--st-accent);
+      color: var(--st-accent-text);
+      border-bottom: 2px solid var(--st-border);
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .full-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .full-logo-row svg,
+    .full-logo-row img {
+      height: 28px;
+      width: auto;
+      max-width: 60px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .full-brand-h {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+
+    .full-brand-sub {
+      font-size: 6.3px;
+      font-weight: 800;
+      color: var(--st-border);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .full-prod-section {
+      padding: 4px 8px;
+      text-align: center;
+      background: rgba(212, 175, 55, 0.1);
+      border-bottom: 1px dashed var(--st-border);
+    }
+
+    .full-prod-h {
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .full-prod-s {
+      font-size: 7px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .full-wt-mrp-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 8px 2px;
+    }
+
+    .pill-wt {
+      background: var(--st-accent);
+      color: var(--st-accent-text);
+      border: 1px solid var(--st-border);
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .box-price {
+      border: 1px solid var(--st-border);
+      background: rgba(255, 255, 255, 0.84);
+      padding: 2px 6px;
+      border-radius: 5px;
+      text-align: right;
+    }
+
+    .full-mid-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 6px;
+      padding: 2px 8px;
+      align-items: center;
+    }
+
+    .full-meta-txt {
+      font-size: 6.7px;
+      line-height: 1.26;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .full-addr-txt {
+      padding: 1px 8px 3px;
+      font-size: 6px;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .full-bottom-bar {
+      background: var(--st-accent);
+      color: var(--st-accent-text);
+      border-top: 1.5px solid var(--st-border);
+      padding: 3px 6px;
+      font-size: 6.8px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       6. STUDIO TABS & INPUT CONTROLS (Mobile-First Tactile UI)
+       ========================================================================== */
+    .studio-nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .studio-nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-600);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .nav-pill.active {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      border-color: var(--navy-900);
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      background: #f8fafc;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-800);
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-600);
+      margin-bottom: 4px;
+    }
+
+    .inp {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-950);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .inp:focus {
+      background: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .inp-with-btn {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-small {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      border: none;
+      border-radius: 10px;
+      padding: 0 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .wt-pills-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .wt-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 2px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .wt-btn.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    .switch-inp {
+      width: 42px;
+      height: 24px;
+      appearance: none;
+      background: #cbd5e1;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-inp:checked {
+      background: var(--navy-900);
+    }
+
+    .switch-inp::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .switch-inp:checked::after {
+      transform: translateX(18px);
+    }
+
+    /* Color Swatches */
+    .swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .swatch-card {
+      border: 2px solid var(--border-soft);
+      background: #f8fafc;
+      border-radius: 11px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .swatch-card.active {
+      border-color: var(--navy-900);
+      background: #eff6ff;
+    }
+
+    .swatch-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      margin: 0 auto 4px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .swatch-name {
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .pickers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .picker-item {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .picker-item input[type="color"] {
+      width: 100%;
+      height: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .picker-item span {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--ink-600);
+      margin-top: 2px;
+    }
+
+    /* Action Buttons */
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-queue {
+      background: var(--gold-200);
+      color: #5c3d06;
+      border: 1.5px solid var(--gold-500);
+      border-radius: 13px;
+      padding: 13px 10px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      color: #ffffff;
+      border: 1.5px solid var(--gold-500);
+      border-radius: 13px;
+      padding: 13px 10px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(11, 31, 68, 0.24);
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: var(--forest-800);
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .queue-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .queue-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 8px 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .queue-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       7. PRINT-ONLY A4 SHEET (Exact Millimeter Dimensions)
+       ========================================================================== */
+    #a4PrintContainer {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .studio-topbar,
+      .studio-grid,
+      .modal-overlay,
+      .toast {
+        display: none !important;
+      }
+
+      #a4PrintContainer {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      #a4PrintContainer .sticker-unit {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* ==========================================================================
+       8. MODAL & TOAST
+       ========================================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 18, 41, 0.68);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.32);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-950);
+      color: var(--gold-400);
+      border: 1px solid var(--gold-500);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 300;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Studio Header -->
+  <header class="studio-topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="emblem-badge" id="headerEmblem"></div>
+        <div>
+          <div class="topbar-kicker">M-NATURAL • SINCE 1976 • TRUST OF GENERATIONS</div>
+          <h1 class="topbar-title">Pouch Sticker & Packaging Studio</h1>
+          <p class="topbar-sub">Front Square • Net Weight Badge • Back FSSAI & Nutrition Label Machine</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-header gold" onclick="saveCurrentProfile()">+ Save Profile</button>
+        <button type="button" id="btnProfilesCount" class="btn-header" onclick="openProfilesModal()">Saved (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Responsive Workspace -->
+  <main class="studio-grid">
+
+    <!-- LEFT / TOP STICKY PREVIEW COLUMN -->
+    <div class="preview-column">
+      <section class="panel">
+        <div class="panel-head">
+          <span class="panel-title"><span class="step-num">★</span> Pouch Sticker Preview</span>
+          <span id="badgeActiveMode" style="font-size:10.5px;font-weight:800;color:#0b1f44;">Front Square</span>
+        </div>
+
+        <!-- 4 Pouch-Specific Sticker Modes -->
+        <div class="modes-grid">
+          <button type="button" class="mode-btn active" onclick="switchMode('square', this)">
+            <div class="mode-btn-title">1. Front Square</div>
+            <div class="mode-btn-dim">60×60 mm</div>
+          </button>
+          <button type="button" class="mode-btn" onclick="switchMode('weight', this)">
+            <div class="mode-btn-title">2. Weight Badge</div>
+            <div class="mode-btn-dim">42×28 mm</div>
+          </button>
+          <button type="button" class="mode-btn" onclick="switchMode('back', this)">
+            <div class="mode-btn-title">3. Back FSSAI</div>
+            <div class="mode-btn-dim">85×65 mm</div>
+          </button>
+          <button type="button" class="mode-btn" onclick="switchMode('full', this)">
+            <div class="mode-btn-title">4. All-in-One</div>
+            <div class="mode-btn-dim">75×110 mm</div>
+          </button>
+        </div>
+
+        <!-- Live Sticker Stage -->
+        <div class="preview-stage">
+          <div id="liveStickerPreview" class="sticker-unit mode-square"></div>
+        </div>
+
+        <!-- Dimensions & Zoom Controls -->
+        <div class="zoom-bar tabular">
+          <span id="dimSummaryText">Print Size: 60 mm × 60 mm</span>
+          <div class="zoom-controls">
+            <button type="button" class="zoom-btn" onclick="adjustPreviewZoom(-0.15)">−</button>
+            <span id="zoomPctText">100%</span>
+            <button type="button" class="zoom-btn" onclick="adjustPreviewZoom(0.15)">+</button>
+          </div>
+        </div>
+
+        <!-- Primary Print & Download Buttons -->
+        <div class="cta-grid">
+          <button type="button" class="btn-queue" onclick="addStickerToQueue(1)">+ Add to A4 Sheet</button>
+          <button type="button" class="btn-print" onclick="printFullPageOfCurrent()">Print A4 Sheet</button>
+          <button type="button" class="btn-png" onclick="downloadSingleHDImage()">Download Single Sticker PNG (300+ DPI)</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT / BOTTOM STUDIO CONTROLS COLUMN -->
+    <div>
+      <!-- Studio Section Navigation Pills -->
+      <nav class="studio-nav-tabs">
+        <button type="button" class="nav-pill active" onclick="openStudioTab('tabProduct', this)">1. Product & Price</button>
+        <button type="button" class="nav-pill" onclick="openStudioTab('tabLegal', this)">2. FSSAI, Dates & Address</button>
+        <button type="button" class="nav-pill" onclick="openStudioTab('tabNutrition', this)">3. Nutrition Facts</button>
+        <button type="button" class="nav-pill" onclick="openStudioTab('tabDesign', this)">4. Brand, Logo & Colors</button>
+        <button type="button" class="nav-pill" onclick="openStudioTab('tabPrint', this)">5. Size & A4 Print Queue</button>
+      </nav>
+
+      <!-- TAB 1: PRODUCT, CATEGORY, WEIGHT & AUTOMATIC UNIT SALE PRICE -->
+      <div id="tabProduct" class="tab-pane active">
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-title"><span class="step-num">1</span> Product, Weight & Automatic M.R.P.</span>
+          </div>
+
+          <label class="lbl">Quick Product Presets (Auto-Fills Ingredients & Nutrition)</label>
+          <div id="quickPresetsBar" class="chip-row" style="margin-bottom:10px;"></div>
+
+          <label class="lbl">Category Badge</label>
+          <div id="categoryChipsBar" class="chip-row" style="margin-bottom:10px;"></div>
+
+          <div class="grid-2">
+            <div class="span-2">
+              <label class="lbl" for="fldCategory">Category Text (Editable)</label>
+              <input id="fldCategory" type="text" class="inp" value="DRY FRUITS & NUTS" oninput="updateStudio()" />
+            </div>
+
+            <div>
+              <label class="lbl" for="fldProduct">Product Title *</label>
+              <input id="fldProduct" type="text" class="inp" value="PREMIUM SEEDLESS RAISINS" oninput="updateStudio()" />
+            </div>
+
+            <div>
+              <label class="lbl" for="fldSubtitle">Variety / Subtitle</label>
+              <input id="fldSubtitle" type="text" class="inp" value="Shade-Dried Sonaka Kishmish" oninput="updateStudio()" />
+            </div>
+
+            <div class="span-2">
+              <label class="lbl" for="fldHighlight">Quality Highlight Ribbon</label>
+              <input id="fldHighlight" type="text" class="inp" value="NO SULPHUR • HAND-SORTED" oninput="updateStudio()" />
+            </div>
+
+            <div class="span-2">
+              <label class="lbl" for="fldWeight">Net Weight (e.g. 200g, 250g, 300g, 500g, 1kg)</label>
+              <input id="fldWeight" type="text" class="inp tabular" value="250g" oninput="updateStudio()" />
+              <div class="wt-pills-row">
+                <button type="button" class="wt-btn" onclick="pickQuickWeight('100g', this)">100g</button>
+                <button type="button" class="wt-btn" onclick="pickQuickWeight('200g', this)">200g</button>
+                <button type="button" class="wt-btn active" onclick="pickQuickWeight('250g', this)">250g</button>
+                <button type="button" class="wt-btn" onclick="pickQuickWeight('300g', this)">300g</button>
+                <button type="button" class="wt-btn" onclick="pickQuickWeight('500g', this)">500g</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="lbl" for="fldMrp">M.R.P. (₹)</label>
+              <input id="fldMrp" type="number" inputmode="decimal" class="inp tabular" value="150" oninput="updateStudio()" />
+            </div>
+
+            <div>
+              <label class="lbl" for="fldUspMode">Unit Sale Price (Legal Metrology)</label>
+              <select id="fldUspMode" class="inp" onchange="updateStudio()">
+                <option value="auto_g">Auto per gram — e.g. (₹0.60 / g)</option>
+                <option value="auto_kg">Auto per kg — e.g. (₹600 / kg)</option>
+                <option value="hide">Hide Unit Price</option>
+              </select>
+            </div>
+
+            <div class="span-2">
+              <div class="toggle-box">
+                <div>
+                  <div style="font-size:12px;font-weight:800;">Show Weight & M.R.P. on Front Brand Square</div>
+                  <div style="font-size:10.5px;color:#64748b;">Turn off if using separate bottom-left Weight Badge</div>
+                </div>
+                <input id="chkSquareShowWt" type="checkbox" class="switch-inp" onchange="updateStudio()" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 2: FSSAI, DATES, BATCH, EDITABLE ADDRESS & INGREDIENTS -->
+      <div id="tabLegal" class="tab-pane">
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-title"><span class="step-num">2</span> FSSAI, Dates, Batch & Editable Address</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="lbl" for="fldPkd">Packed Date (P.K.D.)</label>
+              <div class="inp-with-btn">
+                <input id="fldPkd" type="text" class="inp tabular" oninput="updateStudio()" />
+                <button type="button" class="btn-small" onclick="setPkdToday()">Today</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="lbl" for="fldExpiry">Best Before / Expiry</label>
+              <input id="fldExpiry" type="text" class="inp tabular" value="9 Months from PKD" oninput="updateStudio()" />
+              <div style="display:flex;gap:5px;margin-top:5px;">
+                <button type="button" class="wt-btn" style="flex:1;" onclick="setBestBefore('6 Months from PKD')">+6 Mo</button>
+                <button type="button" class="wt-btn" style="flex:1;" onclick="setBestBefore('9 Months from PKD')">+9 Mo</button>
+                <button type="button" class="wt-btn" style="flex:1;" onclick="setBestBefore('12 Months from PKD')">+12 Mo</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="lbl" for="fldBatch">Batch No.</label>
+              <div class="inp-with-btn">
+                <input id="fldBatch" type="text" class="inp tabular" value="MN-2612-01" oninput="updateStudio()" />
+                <button type="button" class="btn-small" onclick="autoBatchNumber()">Auto</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="lbl" for="fldFssai">FSSAI License No. (14-Digit)</label>
+              <input id="fldFssai" type="text" inputmode="numeric" maxlength="14" class="inp tabular" value="13326001000176" placeholder="14-digit FSSAI No." oninput="updateStudio()" />
+            </div>
+
+            <div class="span-2">
+              <label class="lbl" for="fldAddress">Packed & Marketed By (100% Editable Address)</label>
+              <input id="fldAddress" type="text" class="inp" value="M-NATURAL, New Seelampur, Delhi - 110053" placeholder="Enter your custom address" oninput="saveAddressPref(); updateStudio();" />
+            </div>
+
+            <div>
+              <label class="lbl" for="fldPhone">Customer Care / WhatsApp</label>
+              <input id="fldPhone" type="text" class="inp tabular" value="+91 95203 24368" oninput="updateStudio()" />
+            </div>
+
+            <div>
+              <label class="lbl" for="fldEmail">Customer Care Email (Optional)</label>
+              <input id="fldEmail" type="text" class="inp" value="care@mnatural.in" placeholder="Optional email" oninput="updateStudio()" />
+            </div>
+
+            <div class="span-2">
+              <label class="lbl" for="fldIngredients">Ingredients</label>
+              <input id="fldIngredients" type="text" class="inp" value="100% Natural Seedless Raisins (Kishmish)" oninput="updateStudio()" />
+            </div>
+
+            <div class="span-2">
+              <label class="lbl" for="fldAllergen">Allergen Advice (FSSAI Mandatory)</label>
+              <input id="fldAllergen" type="text" class="inp" value="Packed in a facility that handles tree nuts, seeds & spices." oninput="updateStudio()" />
+            </div>
+
+            <div class="span-2">
+              <label class="lbl" for="fldStorage">Storage & Reseal Instructions</label>
+              <input id="fldStorage" type="text" class="inp" value="Store in a cool, dry & hygienic place. Reseal zipper tightly after use." oninput="updateStudio()" />
+            </div>
+
+            <div class="span-2">
+              <label class="lbl" for="fldQrUrl">Store QR Code Link</label>
+              <input id="fldQrUrl" type="url" class="inp" value="https://m-natural-store.github.io/Store/" oninput="updateStudio()" />
+            </div>
+
+            <div class="span-2">
+              <div class="toggle-box">
+                <div>
+                  <div style="font-size:12px;font-weight:800;">Show Scannable Store QR Code</div>
+                  <div style="font-size:10.5px;color:#64748b;">Customers scan to open rate list & order on WhatsApp</div>
+                </div>
+                <input id="chkShowQr" type="checkbox" class="switch-inp" checked oninput="updateStudio()" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: COMPLETE EDITABLE NUTRITION FACTS STUDIO -->
+      <div id="tabNutrition" class="tab-pane">
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-title"><span class="step-num">3</span> Nutrition Facts Studio (Per 100g)</span>
+          </div>
+
+          <div class="toggle-box" style="margin-bottom:10px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;">Display Nutrition Table on Label</div>
+              <div style="font-size:10.5px;color:#64748b;">Shown on Back FSSAI Label & Complete All-in-One Label</div>
+            </div>
+            <input id="chkShowNutri" type="checkbox" class="switch-inp" checked oninput="updateStudio()" />
+          </div>
+
+          <label class="lbl">1-Tap Nutrition Templates</label>
+          <div class="chip-row" style="margin-bottom:10px;">
+            <button type="button" class="chip" onclick="applyNutriTemplate('raisins')">Raisins</button>
+            <button type="button" class="chip" onclick="applyNutriTemplate('almonds')">Almonds</button>
+            <button type="button" class="chip" onclick="applyNutriTemplate('cashew')">Cashews</button>
+            <button type="button" class="chip" onclick="applyNutriTemplate('pistachio')">Pistachios</button>
+            <button type="button" class="chip" onclick="applyNutriTemplate('walnut')">Walnuts</button>
+            <button type="button" class="chip" onclick="applyNutriTemplate('spices')">Turmeric / Spices</button>
+            <button type="button" class="chip" onclick="applyNutriTemplate('pulses')">Pulses / Dal</button>
+            <button type="button" class="chip" style="color:#b91c1c;" onclick="applyNutriTemplate('empty')">Clear All</button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div class="span-2">
+              <label class="lbl" for="nBasis">Serving Basis Header</label>
+              <input id="nBasis" type="text" class="inp" value="Per 100g (Approx.)" oninput="updateStudio()" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label class="lbl" for="nEnergy">Energy (kcal)</label>
+              <input id="nEnergy" type="text" class="inp tabular" value="299 kcal" oninput="updateStudio()" />
+            </div>
+            <div>
+              <label class="lbl" for="nProtein">Protein (g)</label>
+              <input id="nProtein" type="text" class="inp tabular" value="3.1 g" oninput="updateStudio()" />
+            </div>
+            <div>
+              <label class="lbl" for="nCarbs">Carbs (g)</label>
+              <input id="nCarbs" type="text" class="inp tabular" value="79.2 g" oninput="updateStudio()" />
+            </div>
+            <div>
+              <label class="lbl" for="nSugar">Total Sugars (g)</label>
+              <input id="nSugar" type="text" class="inp tabular" value="59.2 g" oninput="updateStudio()" />
+            </div>
+            <div>
+              <label class="lbl" for="nFat">Total Fat (g)</label>
+              <input id="nFat" type="text" class="inp tabular" value="0.5 g" oninput="updateStudio()" />
+            </div>
+            <div>
+              <label class="lbl" for="nSatFat">Saturated Fat (g)</label>
+              <input id="nSatFat" type="text" class="inp tabular" value="0.1 g" oninput="updateStudio()" />
+            </div>
+            <div>
+              <label class="lbl" for="nFiber">Dietary Fiber (g)</label>
+              <input id="nFiber" type="text" class="inp tabular" value="3.7 g" oninput="updateStudio()" />
+            </div>
+            <div>
+              <label class="lbl" for="nSodium">Sodium (mg)</label>
+              <input id="nSodium" type="text" class="inp tabular" value="11 mg" oninput="updateStudio()" />
+            </div>
+            <div>
+              <label class="lbl" for="nCustomName">Custom Nutrient</label>
+              <input id="nCustomName" type="text" class="inp" value="Iron" placeholder="e.g. Calcium" oninput="updateStudio()" />
+            </div>
+            <div class="span-2">
+              <label class="lbl" for="nCustomVal">Custom Nutrient Value</label>
+              <input id="nCustomVal" type="text" class="inp tabular" value="1.9 mg" placeholder="e.g. 269 mg" oninput="updateStudio()" />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 4: BRAND IDENTITY, LOGO & COLOR STUDIO -->
+      <div id="tabDesign" class="tab-pane">
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-title"><span class="step-num">4</span> Brand Identity, Logo & Color Studio</span>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <label class="lbl" for="fldBrandName">Brand Name</label>
+              <input id="fldBrandName" type="text" class="inp" value="M-NATURAL" oninput="updateStudio()" />
+            </div>
+            <div>
+              <label class="lbl" for="fldSince">Heritage Line</label>
+              <input id="fldSince" type="text" class="inp" value="Since 1976" oninput="updateStudio()" />
+            </div>
+            <div class="span-2">
+              <label class="lbl" for="fldMotto">Brand Trust Motto</label>
+              <input id="fldMotto" type="text" class="inp" value="TRUST OF GENERATIONS" oninput="updateStudio()" />
+            </div>
+          </div>
+
+          <label class="lbl">Curated Pouch Color Themes</label>
+          <div class="swatches-grid">
+            <div class="swatch-card active" onclick="pickColorTheme('#fbf8f1','#0b1f44','#d4af37','#0f172a', this)">
+              <div class="swatch-circle" style="background:linear-gradient(135deg,#0b1f44 50%,#d4af37 50%);"></div>
+              <div class="swatch-name">Royal Navy & Gold</div>
+            </div>
+            <div class="swatch-card" onclick="pickColorTheme('#f4fbf7','#084c36','#d4af37','#06291e', this)">
+              <div class="swatch-circle" style="background:linear-gradient(135deg,#084c36 50%,#d4af37 50%);"></div>
+              <div class="swatch-name">Forest & Gold</div>
+            </div>
+            <div class="swatch-card" onclick="pickColorTheme('#fffdf7','#7c4d12','#d4af37','#3b2306', this)">
+              <div class="swatch-circle" style="background:linear-gradient(135deg,#fffdf7 50%,#d4af37 50%);"></div>
+              <div class="swatch-name">Luxury Cream</div>
+            </div>
+            <div class="swatch-card" onclick="pickColorTheme('#ffffff','#111827','#334155','#090d16', this)">
+              <div class="swatch-circle" style="background:#ffffff;border:2px solid #111827;"></div>
+              <div class="swatch-name">Pure White</div>
+            </div>
+            <div class="swatch-card" onclick="pickColorTheme('#fff7ed','#7c2d12','#d97706','#431407', this)">
+              <div class="swatch-circle" style="background:linear-gradient(135deg,#7c2d12 50%,#d97706 50%);"></div>
+              <div class="swatch-name">Spice Terracotta</div>
+            </div>
+          </div>
+
+          <label class="lbl">Live Custom Color Pickers</label>
+          <div class="pickers-grid" style="margin-bottom:12px;">
+            <div class="picker-item">
+              <input id="clrBg" type="color" value="#fbf8f1" oninput="onCustomPickerInput()" />
+              <span>Card BG</span>
+            </div>
+            <div class="picker-item">
+              <input id="clrAccent" type="color" value="#0b1f44" oninput="onCustomPickerInput()" />
+              <span>Primary</span>
+            </div>
+            <div class="picker-item">
+              <input id="clrBorder" type="color" value="#d4af37" oninput="onCustomPickerInput()" />
+              <span>Gold/Border</span>
+            </div>
+            <div class="picker-item">
+              <input id="clrText" type="color" value="#0f172a" oninput="onCustomPickerInput()" />
+              <span>Text</span>
+            </div>
+          </div>
+
+          <div class="toggle-box" style="margin-bottom:8px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;">Show Brand Emblem Logo</div>
+              <div id="logoModeDesc" style="font-size:10.5px;color:#64748b;">Using Built-in M-NATURAL Gold & Leaf Vector</div>
+            </div>
+            <input id="chkShowLogo" type="checkbox" class="switch-inp" checked oninput="updateStudio()" />
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <label class="btn-small" style="padding:10px 14px;display:inline-flex;align-items:center;">
+              Upload Custom Logo PNG/JPG
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadCustomLogo(event)" />
+            </label>
+            <button type="button" id="btnRestoreVectorLogo" class="btn-small" style="padding:10px 14px;background:#e2e8f0;color:#1e293b;display:none;" onclick="restoreBuiltInLogo()">Use Built-in M-Leaf Logo</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 5: STICKER SIZE & MULTI-ITEM A4 PRINT SHEET QUEUE -->
+      <div id="tabPrint" class="tab-pane">
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-title"><span class="step-num">5</span> Sticker Size (mm) & A4 Print Sheet Queue</span>
+          </div>
+
+          <label class="lbl">Pouch-Matched Size Presets (mm)</label>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px;">
+            <button type="button" class="wt-btn active" onclick="setSizeMm(60, 60)">60×60 mm • Front Golden Window</button>
+            <button type="button" class="wt-btn" onclick="setSizeMm(42, 28)">42×28 mm • Bottom Weight Badge</button>
+            <button type="button" class="wt-btn" onclick="setSizeMm(85, 65)">85×65 mm • Back White FSSAI Panel</button>
+            <button type="button" class="wt-btn" onclick="setSizeMm(75, 110)">75×110 mm • Complete All-in-One</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="lbl" for="fldWidthMm">Width (mm)</label>
+              <input id="fldWidthMm" type="number" min="25" max="190" value="60" class="inp tabular" oninput="onManualDimChange()" />
+            </div>
+            <div>
+              <label class="lbl" for="fldHeightMm">Height (mm)</label>
+              <input id="fldHeightMm" type="number" min="20" max="275" value="60" class="inp tabular" oninput="onManualDimChange()" />
+            </div>
+          </div>
+
+          <!-- A4 Print Sheet Queue -->
+          <div class="queue-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:12px;font-weight:900;color:#0b1f44;">A4 Sheet Print Queue (<span id="lblQueueTotal">0</span> Stickers)</div>
+                <div style="font-size:10.5px;color:#64748b;">Combine Front Square + Weight Badge + Back FSSAI on 1 A4 page!</div>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="btn-small" style="padding:6px 9px;" onclick="addStickerToQueue(1)">+1</button>
+                <button type="button" class="btn-small" style="padding:6px 9px;" onclick="addStickerToQueue(4)">+4</button>
+                <button type="button" class="btn-small" style="padding:6px 9px;" onclick="addStickerToQueue(6)">+6</button>
+                <button type="button" class="btn-small" style="padding:6px 9px;" onclick="addStickerToQueue(8)">+8</button>
+                <button type="button" class="btn-small" style="padding:6px 9px;" onclick="addStickerToQueue(12)">+12</button>
+                <button type="button" class="btn-small" style="padding:6px 9px;background:#fee2e2;color:#b91c1c;" onclick="clearQueue()">Clear</button>
+              </div>
+            </div>
+
+            <div id="queueListBox" class="queue-items"></div>
+
+            <button type="button" class="btn-print" style="width:100%;margin-top:4px;" onclick="printA4Queue()">
+              Print A4 Sticker Sheet Now (or Save PDF)
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Hidden Print-Only A4 Container -->
+  <div id="a4PrintContainer"></div>
+
+  <!-- Saved Product Profiles Modal -->
+  <div id="profilesModal" class="modal-overlay" onclick="if(event.target===this)closeProfilesModal()">
+    <div class="modal-card">
+      <div class="panel-head">
+        <span class="panel-title">Saved M-NATURAL Product Profiles</span>
+        <button type="button" class="btn-small" style="background:#e2e8f0;color:#0f172a;padding:5px 10px;" onclick="closeProfilesModal()">Close</button>
+      </div>
+      <div id="profilesListContainer" style="max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">Ready</div>
+
+  <script>
+    /* ==========================================================================
+       1. PURE JAVASCRIPT REAL QR ENCODER (100% Offline, Scannable on iPhone/Android)
+       ========================================================================== */
+    const OfflineQR = (function () {
+      function QR8bitByte(data) {
+        this.mode = 4;
+        this.data = data;
+      }
+      QR8bitByte.prototype = {
+        getLength: function () { return this.data.length; },
+        write: function (buffer) {
+          for (let i = 0; i < this.data.length; i++) buffer.put(this.data.charCodeAt(i), 8);
+        }
+      };
+
+      const QRMath = {
+        EXP_TABLE: new Array(256),
+        LOG_TABLE: new Array(256),
+        glog: function (n) { return QRMath.LOG_TABLE[n]; },
+        gexp: function (n) {
+          while (n < 0) n += 255;
+          while (n >= 256) n -= 255;
+          return QRMath.EXP_TABLE[n];
+        }
+      };
+      for (let i = 0; i < 8; i++) QRMath.EXP_TABLE[i] = 1 << i;
+      for (let i = 8; i < 256; i++) {
+        QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4] ^ QRMath.EXP_TABLE[i - 5] ^ QRMath.EXP_TABLE[i - 6] ^ QRMath.EXP_TABLE[i - 8];
+      }
+      for (let i = 0; i < 255; i++) QRMath.LOG_TABLE[QRMath.EXP_TABLE[i]] = i;
+
+      function QRPolynomial(num, shift) {
+        let offset = 0;
+        while (offset < num.length && num[offset] === 0) offset++;
+        this.num = new Array(num.length - offset + shift);
+        for (let i = 0; i < num.length - offset; i++) this.num[i] = num[i + offset];
+      }
+      QRPolynomial.prototype = {
+        get: function (i) { return this.num[i]; },
+        getLength: function () { return this.num.length; },
+        multiply: function (e) {
+          let num = new Array(this.getLength() + e.getLength() - 1);
+          for (let i = 0; i < this.getLength(); i++) {
+            for (let j = 0; j < e.getLength(); j++) {
+              num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i)) + QRMath.glog(e.get(j)));
+            }
+          }
+          return new QRPolynomial(num, 0);
+        },
+        mod: function (e) {
+          if (this.getLength() - e.getLength() < 0) return this;
+          let ratio = QRMath.glog(this.get(0)) - QRMath.glog(e.get(0));
+          let num = this.num.slice();
+          for (let i = 0; i < e.getLength(); i++) num[i] ^= QRMath.gexp(QRMath.glog(e.get(i)) + ratio);
+          return new QRPolynomial(num, 0).mod(e);
+        }
+      };
+
+      const QRUtil = {
+        PATTERN_POSITION_TABLE: [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]],
+        G15: (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+        G15_MASK: (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1),
+        getBCHDigit: function (data) {
+          let d = 0;
+          while (data !== 0) { d++; data >>>= 1; }
+          return d;
+        },
+        getBCHTypeInfo: function (data) {
+          let d = data << 10;
+          while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15)));
+          }
+          return ((data << 10) | d) ^ QRUtil.G15_MASK;
+        },
+        getMask: function (p, i, j) {
+          switch (p) {
+            case 0: return (i + j) % 2 === 0;
+            case 1: return i % 2 === 0;
+            case 2: return j % 3 === 0;
+            case 3: return (i + j) % 3 === 0;
+            case 4: return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;
+            case 5: return (i * j) % 2 + (i * j) % 3 === 0;
+            case 6: return ((i * j) % 2 + (i * j) % 3) % 2 === 0;
+            default: return ((i * j) % 3 + (i + j) % 2) % 2 === 0;
+          }
+        },
+        getErrorCorrectPolynomial: function (len) {
+          let a = new QRPolynomial([1], 0);
+          for (let i = 0; i < len; i++) a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0));
+          return a;
+        }
+      };
+
+      const RS_BLOCKS = [[1, 26, 19], [1, 44, 34], [1, 70, 55], [1, 100, 80], [1, 134, 108]];
+
+      function BitBuffer() {
+        this.buffer = [];
+        this.length = 0;
+      }
+      BitBuffer.prototype = {
+        put: function (num, len) {
+          for (let i = 0; i < len; i++) this.putBit(((num >>> (len - i - 1)) & 1) === 1);
+        },
+        putBit: function (bit) {
+          let idx = Math.floor(this.length / 8);
+          if (this.buffer.length <= idx) this.buffer.push(0);
+          if (bit) this.buffer[idx] |= (0x80 >>> (this.length % 8));
+          this.length++;
+        }
+      };
+
+      function QRModel(typeNum) {
+        this.typeNumber = typeNum;
+        this.moduleCount = typeNum * 4 + 17;
+        this.modules = null;
+        this.dataList = [];
+      }
+      QRModel.prototype = {
+        addData: function (text) { this.dataList.push(new QR8bitByte(text)); },
+        isDark: function (r, c) { return this.modules[r][c]; },
+        make: function () {
+          this.modules = Array.from({ length: this.moduleCount }, () => Array(this.moduleCount).fill(null));
+          this.setupProbe(0, 0);
+          this.setupProbe(this.moduleCount - 7, 0);
+          this.setupProbe(0, this.moduleCount - 7);
+          this.setupAdjust();
+          this.setupTiming();
+          this.setupTypeInfo(0);
+          let bytes = this.createData();
+          this.mapData(bytes, 0);
+        },
+        setupProbe: function (row, col) {
+          for (let r = -1; r <= 7; r++) {
+            if (row + r < 0 || row + r >= this.moduleCount) continue;
+            for (let c = -1; c <= 7; c++) {
+              if (col + c < 0 || col + c >= this.moduleCount) continue;
+              this.modules[row + r][col + c] =
+                (0 <= r && r <= 6 && (c === 0 || c === 6)) ||
+                (0 <= c && c <= 6 && (r === 0 || r === 6)) ||
+                (2 <= r && r <= 4 && 2 <= c && c <= 4);
+            }
+          }
+        },
+        setupTiming: function () {
+          for (let i = 8; i < this.moduleCount - 8; i++) {
+            if (this.modules[i][6] === null) this.modules[i][6] = i % 2 === 0;
+            if (this.modules[6][i] === null) this.modules[6][i] = i % 2 === 0;
+          }
+        },
+        setupAdjust: function () {
+          let pos = QRUtil.PATTERN_POSITION_TABLE[this.typeNumber - 1];
+          for (let i = 0; i < pos.length; i++) {
+            for (let j = 0; j < pos.length; j++) {
+              let row = pos[i], col = pos[j];
+              if (this.modules[row][col] !== null) continue;
+              for (let r = -2; r <= 2; r++) {
+                for (let c = -2; c <= 2; c++) {
+                  this.modules[row + r][col + c] = (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0));
+                }
+              }
+            }
+          }
+        },
+        setupTypeInfo: function (mask) {
+          let bits = QRUtil.getBCHTypeInfo((1 << 3) | mask);
+          for (let i = 0; i < 15; i++) {
+            let mod = ((bits >> i) & 1) === 1;
+            if (i < 6) this.modules[i][8] = mod;
+            else if (i < 8) this.modules[i + 1][8] = mod;
+            else this.modules[this.moduleCount - 15 + i][8] = mod;
+
+            if (i < 8) this.modules[8][this.moduleCount - i - 1] = mod;
+            else if (i < 9) this.modules[8][15 - i] = mod;
+            else this.modules[8][15 - i - 1] = mod;
+          }
+          this.modules[this.moduleCount - 8][8] = true;
+        },
+        createData: function () {
+          let rs = RS_BLOCKS[this.typeNumber - 1];
+          let totalCount = rs[1], dataCount = rs[2], ecCount = totalCount - dataCount;
+          let buf = new BitBuffer();
+          this.dataList.forEach(d => {
+            buf.put(d.mode, 4);
+            buf.put(d.getLength(), 8);
+            d.write(buf);
+          });
+          if (buf.length + 4 <= dataCount * 8) buf.put(0, 4);
+          while (buf.length % 8 !== 0) buf.putBit(false);
+          while (buf.length < dataCount * 8) {
+            buf.put(0xEC, 8);
+            if (buf.length < dataCount * 8) buf.put(0x11, 8);
+          }
+          let dc = new Array(dataCount);
+          for (let i = 0; i < dataCount; i++) dc[i] = 0xff & buf.buffer[i];
+          let rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+          let modPoly = new QRPolynomial(dc, rsPoly.getLength() - 1).mod(rsPoly);
+          let ec = new Array(ecCount);
+          for (let i = 0; i < ecCount; i++) {
+            let idx = i + modPoly.getLength() - ecCount;
+            ec[i] = idx >= 0 ? modPoly.get(idx) : 0;
+          }
+          return dc.concat(ec);
+        },
+        mapData: function (data, mask) {
+          let inc = -1, row = this.moduleCount - 1, bitIdx = 7, byteIdx = 0;
+          for (let col = this.moduleCount - 1; col > 0; col -= 2) {
+            if (col === 6) col--;
+            while (true) {
+              for (let c = 0; c < 2; c++) {
+                if (this.modules[row][col - c] === null) {
+                  let dark = byteIdx < data.length ? (((data[byteIdx] >>> bitIdx) & 1) === 1) : false;
+                  if (QRUtil.getMask(mask, row, col - c)) dark = !dark;
+                  this.modules[row][col - c] = dark;
+                  bitIdx--;
+                  if (bitIdx === -1) { byteIdx++; bitIdx = 7; }
+                }
+              }
+              row += inc;
+              if (row < 0 || row >= this.moduleCount) { row -= inc; inc = -inc; break; }
+            }
+          }
+        }
+      };
+
+      return {
+        encode: function (text) {
+          let safe = (text || "https://m-natural-store.github.io/Store/").slice(0, 100);
+          let t = safe.length <= 17 ? 1 : (safe.length <= 32 ? 2 : (safe.length <= 53 ? 3 : (safe.length <= 78 ? 4 : 5)));
+          let m = new QRModel(t);
+          m.addData(safe);
+          m.make();
+          return m;
+        },
+        toSVG: function (text, color) {
+          let m = this.encode(text);
+          let n = m.moduleCount, pad = 2, sz = n + pad * 2;
+          let rects = [];
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (m.isDark(r, c)) {
+                rects.push(`<rect x="${c + pad}" y="${r + pad}" width="1.03" height="1.03" fill="${color}"/>`);
+              }
+            }
+          }
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sz} ${sz}" shape-rendering="crispEdges"><rect width="${sz}" height="${sz}" fill="#ffffff"/>${rects.join("")}</svg>`;
+        }
+      };
+    })();
+
+    /* ==========================================================================
+       2. BUILT-IN HIGH-RESOLUTION VECTOR M-NATURAL LOGO (Gold Serif M + Green Leaf)
+       ========================================================================== */
+    function getBrandLogoSVG(type, brandName, sinceTxt, mottoTxt) {
+      const bName = escapeHtml(brandName || "M-NATURAL");
+      const sTxt = escapeHtml(sinceTxt || "Since 1976");
+      const mTxt = escapeHtml(mottoTxt || "TRUST OF GENERATIONS");
+
+      if (type === "emblem" || type === "compact") {
+        return `
+          <svg viewBox="0 0 90 80" width="30" height="27" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mnGoldSm" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e7c65a"/>
+                <stop offset="50%" stop-color="#c69b27"/>
+                <stop offset="100%" stop-color="#8b6016"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 68 V16 H26 L45 47 L64 16 H78 V68 H65 V34 L45 63 L25 34 V68 Z" fill="url(#mnGoldSm)"/>
+            <path d="M45 58 C47 36, 61 21, 84 16 C78 38, 63 49, 47 51" fill="#2e8b3c"/>
+            <path d="M46 56 C57 42, 68 32, 81 19" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 240 162" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mnGoldFull" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e5c453"/>
+              <stop offset="50%" stop-color="#c59b27"/>
+              <stop offset="100%" stop-color="#8b6016"/>
+            </linearGradient>
+          </defs>
+          <path d="M68 76 V18 H62 V13 H84 L120 60 L156 13 H178 V18 H172 V76 H178 V81 H151 V76 H157 V32 L120 79 L83 32 V76 H89 V81 H62 V76 Z" fill="url(#mnGoldFull)"/>
+          <path d="M119 77 C121 49, 141 29, 182 21 C174 50, 151 62, 124 65 C122 69, 120 73, 119 77 Z" fill="#2e8b3c" stroke="#ffffff" stroke-width="2.5"/>
+          <path d="M121 73 C138 54, 156 39, 178 24" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <text x="120" y="112" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="27" letter-spacing="2.2" fill="#9c7021">${bName}</text>
+          <text x="120" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#8b6520">${sTxt}</text>
+          <text x="120" y="151" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="10.2" letter-spacing="1.6" fill="#8b6520">${mTxt}</text>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       3. PRODUCT PRESETS, NUTRITION PROFILES & STORAGE KEYS
+       ========================================================================== */
+    const KEYS = {
+      ADDRESS: "mnatural_studio_custom_address_v1",
+      LOGO: "mnatural_studio_custom_logo_v1",
+      PROFILES: "mnatural_studio_saved_profiles_v1"
+    };
+
+    const CATEGORIES = [
+      "DRY FRUITS & NUTS",
+      "SPICES & MASALA",
+      "PULSES & GRAINS",
+      "SEEDS & HERBS"
+    ];
+
+    const QUICK_PRODUCTS = [
+      {
+        cat: "DRY FRUITS & NUTS",
+        name: "PREMIUM SEEDLESS RAISINS",
+        sub: "Shade-Dried Sonaka Kishmish",
+        hl: "NO SULPHUR • HAND-SORTED",
+        wt: "250g",
+        mrp: "150",
+        exp: "9 Months from PKD",
+        ing: "100% Natural Seedless Raisins (Kishmish)",
+        allergen: "Packed in a facility that handles tree nuts, seeds & spices.",
+        nutri: { basis: "Per 100g (Approx.)", energy: "299 kcal", protein: "3.1 g", carbs: "79.2 g", sugar: "59.2 g", fat: "0.5 g", satFat: "0.1 g", fiber: "3.7 g", sodium: "11 mg", cName: "Iron", cVal: "1.9 mg" }
+      },
+      {
+        cat: "DRY FRUITS & NUTS",
+        name: "CALIFORNIA ALMONDS",
+        sub: "Premium Nonpareil Badam",
+        hl: "CRUNCHY • RICH IN VITAMIN E",
+        wt: "250g",
+        mrp: "225",
+        exp: "9 Months from PKD",
+        ing: "100% Whole California Almonds (Badam)",
+        allergen: "Contains Tree Nuts (Almonds).",
+        nutri: { basis: "Per 100g (Approx.)", energy: "579 kcal", protein: "21.2 g", carbs: "21.6 g", sugar: "4.4 g", fat: "49.9 g", satFat: "3.8 g", fiber: "12.5 g", sodium: "1 mg", cName: "Calcium", cVal: "269 mg" }
+      },
+      {
+        cat: "DRY FRUITS & NUTS",
+        name: "WHOLE CASHEWS (W320)",
+        sub: "Premium Jumbo Kaju",
+        hl: "CREAMY • HAND-GRADED",
+        wt: "250g",
+        mrp: "245",
+        exp: "9 Months from PKD",
+        ing: "100% Whole Cashew Nuts (Kaju)",
+        allergen: "Contains Tree Nuts (Cashews).",
+        nutri: { basis: "Per 100g (Approx.)", energy: "553 kcal", protein: "18.2 g", carbs: "30.2 g", sugar: "5.9 g", fat: "43.8 g", satFat: "7.8 g", fiber: "3.3 g", sodium: "12 mg", cName: "Iron", cVal: "6.7 mg" }
+      },
+      {
+        cat: "SPICES & MASALA",
+        name: "PURE TURMERIC POWDER",
+        sub: "High-Curcumin Salem Haldi",
+        hl: "NO ARTIFICIAL COLOR • PURE",
+        wt: "200g",
+        mrp: "68",
+        exp: "12 Months from PKD",
+        ing: "100% Pure Ground Turmeric Rhizomes (Haldi)",
+        allergen: "Packed in a facility that handles nuts, seeds & spices.",
+        nutri: { basis: "Per 100g (Approx.)", energy: "312 kcal", protein: "9.7 g", carbs: "67.1 g", sugar: "3.2 g", fat: "3.3 g", satFat: "1.8 g", fiber: "22.7 g", sodium: "27 mg", cName: "Iron", cVal: "55.0 mg" }
+      },
+      {
+        cat: "SPICES & MASALA",
+        name: "RED CHILLI POWDER",
+        sub: "Rich Color & Aroma Lal Mirch",
+        hl: "STEMLESS • FINELY GROUND",
+        wt: "200g",
+        mrp: "85",
+        exp: "12 Months from PKD",
+        ing: "100% Pure Dried Red Chillies",
+        allergen: "Packed in a facility that handles nuts, seeds & spices.",
+        nutri: { basis: "Per 100g (Approx.)", energy: "282 kcal", protein: "13.5 g", carbs: "49.7 g", sugar: "7.2 g", fat: "14.3 g", satFat: "2.5 g", fiber: "34.8 g", sodium: "91 mg", cName: "Vit. C", cVal: "76 mg" }
+      },
+      {
+        cat: "SEEDS & HERBS",
+        name: "ROASTED PUMPKIN SEEDS",
+        sub: "Nutrient-Dense Green Pepitas",
+        hl: "HIGH PROTEIN • ZINC RICH",
+        wt: "200g",
+        mrp: "140",
+        exp: "9 Months from PKD",
+        ing: "100% Natural Hulled Pumpkin Seeds",
+        allergen: "Packed in a facility that handles tree nuts & seeds.",
+        nutri: { basis: "Per 100g (Approx.)", energy: "559 kcal", protein: "30.2 g", carbs: "10.7 g", sugar: "1.4 g", fat: "49.0 g", satFat: "8.7 g", fiber: "6.0 g", sodium: "7 mg", cName: "Zinc", cVal: "7.8 mg" }
+      }
+    ];
+
+    const NUTRI_TEMPLATES = {
+      raisins:   { basis: "Per 100g (Approx.)", energy: "299 kcal", protein: "3.1 g", carbs: "79.2 g", sugar: "59.2 g", fat: "0.5 g", satFat: "0.1 g", fiber: "3.7 g", sodium: "11 mg", cName: "Iron", cVal: "1.9 mg" },
+      almonds:   { basis: "Per 100g (Approx.)", energy: "579 kcal", protein: "21.2 g", carbs: "21.6 g", sugar: "4.4 g", fat: "49.9 g", satFat: "3.8 g", fiber: "12.5 g", sodium: "1 mg", cName: "Calcium", cVal: "269 mg" },
+      cashew:    { basis: "Per 100g (Approx.)", energy: "553 kcal", protein: "18.2 g", carbs: "30.2 g", sugar: "5.9 g", fat: "43.8 g", satFat: "7.8 g", fiber: "3.3 g", sodium: "12 mg", cName: "Iron", cVal: "6.7 mg" },
+      pistachio: { basis: "Per 100g (Approx.)", energy: "560 kcal", protein: "20.2 g", carbs: "27.2 g", sugar: "7.7 g", fat: "45.3 g", satFat: "5.9 g", fiber: "10.6 g", sodium: "1 mg", cName: "Potassium", cVal: "1025 mg" },
+      walnut:    { basis: "Per 100g (Approx.)", energy: "654 kcal", protein: "15.2 g", carbs: "13.7 g", sugar: "2.6 g", fat: "65.2 g", satFat: "6.1 g", fiber: "6.7 g", sodium: "2 mg", cName: "Omega-3", cVal: "9.1 g" },
+      spices:    { basis: "Per 100g (Approx.)", energy: "312 kcal", protein: "9.7 g", carbs: "67.1 g", sugar: "3.2 g", fat: "3.3 g", satFat: "1.8 g", fiber: "22.7 g", sodium: "27 mg", cName: "Iron", cVal: "55.0 mg" },
+      pulses:    { basis: "Per 100g (Approx.)", energy: "345 kcal", protein: "22.5 g", carbs: "60.2 g", sugar: "2.1 g", fat: "1.5 g", satFat: "0.3 g", fiber: "11.2 g", sodium: "18 mg", cName: "Iron", cVal: "4.8 mg" },
+      empty:     { basis: "Per 100g (Approx.)", energy: "", protein: "", carbs: "", sugar: "", fat: "", satFat: "", fiber: "", sodium: "", cName: "", cVal: "" }
+    };
+
+    let studioState = {
+      mode: "square", // "square" | "weight" | "back" | "full"
+      widthMm: 60,
+      heightMm: 60,
+      zoom: 1.0,
+      colors: {
+        bg: "#fbf8f1",
+        accent: "#0b1f44",
+        border: "#d4af37",
+        text: "#0f172a"
+      },
+      customLogo: null,
+      queue: []
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("headerEmblem").innerHTML = getBrandLogoSVG("emblem");
+
+      // Load saved editable address (NEVER defaults to Mehboob Store)
+      try {
+        const savedAddr = localStorage.getItem(KEYS.ADDRESS);
+        if (savedAddr && !savedAddr.toLowerCase().includes("mehboob")) {
+          document.getElementById("fldAddress").value = savedAddr;
+        }
+        const savedLogo = localStorage.getItem(KEYS.LOGO);
+        if (savedLogo) {
+          studioState.customLogo = savedLogo;
+          document.getElementById("logoModeDesc").textContent = "Using Saved Custom Logo Image";
+          document.getElementById("btnRestoreVectorLogo").style.display = "inline-block";
+        }
+      } catch (e) {}
+
+      setPkdToday(true);
+      renderQuickPresets();
+      renderCategoryChips();
+      updateSavedProfilesCount();
+      updateStudio();
+      renderQueue();
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ==========================================================================
+       4. AUTOMATIC LEGAL METROLOGY UNIT SALE PRICE (USP) CALCULATOR
+       ========================================================================== */
+    function computeUnitSalePrice(weightStr, mrpNum, uspMode) {
+      if (uspMode === "hide" || isNaN(mrpNum) || mrpNum <= 0) return "";
+      const match = String(weightStr).trim().toLowerCase().match(/^([\d.]+)\s*(kg|g|gm|gms|grams|kilogram)?$/);
+      if (!match) return "";
+      const val = parseFloat(match[1]);
+      const unit = match[2] || "g";
+      if (isNaN(val) || val <= 0) return "";
+
+      const grams = unit.startsWith("k") ? val * 1000 : val;
+      if (grams <= 0) return "";
+
+      if (uspMode === "auto_kg") {
+        const perKg = (mrpNum / grams) * 1000;
+        return `(₹${perKg.toFixed(0)} / kg)`;
+      }
+      const perGram = mrpNum / grams;
+      return `(₹${perGram.toFixed(2)} / g)`;
+    }
+
+    /* ==========================================================================
+       5. NAVIGATION, MODES, PRESETS & INPUT HANDLERS
+       ========================================================================== */
+    function openStudioTab(tabId, btn) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function switchMode(mode, btn) {
+      studioState.mode = mode;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const labels = {
+        square: "Front Square",
+        weight: "Weight Badge",
+        back: "Back FSSAI",
+        full: "All-in-One"
+      };
+      document.getElementById("badgeActiveMode").textContent = labels[mode] || "Sticker";
+
+      if (mode === "square") setSizeMm(60, 60, true);
+      else if (mode === "weight") setSizeMm(42, 28, true);
+      else if (mode === "back") setSizeMm(85, 65, true);
+      else if (mode === "full") setSizeMm(75, 110, true);
+
+      updateStudio();
+    }
+
+    function setSizeMm(w, h, skipRender) {
+      studioState.widthMm = w;
+      studioState.heightMm = h;
+      document.getElementById("fldWidthMm").value = w;
+      document.getElementById("fldHeightMm").value = h;
+      if (!skipRender) updateStudio();
+    }
+
+    function onManualDimChange() {
+      const w = Math.max(25, Math.min(190, parseInt(document.getElementById("fldWidthMm").value, 10) || 60));
+      const h = Math.max(20, Math.min(275, parseInt(document.getElementById("fldHeightMm").value, 10) || 60));
+      studioState.widthMm = w;
+      studioState.heightMm = h;
+      updateStudio();
+    }
+
+    function adjustPreviewZoom(delta) {
+      studioState.zoom = Math.max(0.6, Math.min(1.5, Math.round((studioState.zoom + delta) * 100) / 100));
+      document.getElementById("zoomPctText").textContent = `${Math.round(studioState.zoom * 100)}%`;
+      applyPreviewBoxScale();
+    }
+
+    function applyPreviewBoxScale() {
+      const card = document.getElementById("liveStickerPreview");
+      const basePxPerMm = 3.8;
+      const maxFitW = 310;
+      let wPx = studioState.widthMm * basePxPerMm * studioState.zoom;
+      let hPx = studioState.heightMm * basePxPerMm * studioState.zoom;
+      if (wPx > maxFitW) {
+        const ratio = maxFitW / wPx;
+        wPx = maxFitW;
+        hPx = hPx * ratio;
+      }
+      card.style.width = `${Math.round(wPx)}px`;
+      card.style.height = `${Math.round(hPx)}px`;
+      document.getElementById("dimSummaryText").textContent =
+        `Print Size: ${studioState.widthMm} mm × ${studioState.heightMm} mm`;
+    }
+
+    function renderQuickPresets() {
+      const bar = document.getElementById("quickPresetsBar");
+      const cur = document.getElementById("fldProduct").value.trim().toUpperCase();
+      bar.innerHTML = QUICK_PRODUCTS.map((p, idx) => `
+        <button type="button" class="chip ${p.name === cur ? "active" : ""}" onclick="loadQuickProduct(${idx})">${p.name}</button>
+      `).join("");
+    }
+
+    function loadQuickProduct(idx) {
+      const p = QUICK_PRODUCTS[idx];
+      if (!p) return;
+      document.getElementById("fldCategory").value = p.cat;
+      document.getElementById("fldProduct").value = p.name;
+      document.getElementById("fldSubtitle").value = p.sub;
+      document.getElementById("fldHighlight").value = p.hl;
+      document.getElementById("fldWeight").value = p.wt;
+      document.getElementById("fldMrp").value = p.mrp;
+      document.getElementById("fldExpiry").value = p.exp;
+      document.getElementById("fldIngredients").value = p.ing;
+      document.getElementById("fldAllergen").value = p.allergen;
+
+      if (p.nutri) {
+        fillNutritionFields(p.nutri);
+      }
+
+      document.querySelectorAll(".wt-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.textContent.trim() === p.wt);
+      });
+
+      renderQuickPresets();
+      renderCategoryChips();
+      updateStudio();
+      showToast(`Loaded ${p.name}`);
+    }
+
+    function renderCategoryChips() {
+      const bar = document.getElementById("categoryChipsBar");
+      const cur = document.getElementById("fldCategory").value.trim().toUpperCase();
+      bar.innerHTML = CATEGORIES.map(c => `
+        <button type="button" class="chip ${c === cur ? "active" : ""}" onclick="pickCategory('${c}')">${c}</button>
+      `).join("");
+    }
+
+    function pickCategory(cat) {
+      document.getElementById("fldCategory").value = cat;
+      renderCategoryChips();
+      updateStudio();
+    }
+
+    function pickQuickWeight(wt, btn) {
+      document.getElementById("fldWeight").value = wt;
+      document.querySelectorAll(".wt-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      updateStudio();
+    }
+
+    function setPkdToday(silent) {
+      const d = new Date();
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      document.getElementById("fldPkd").value =
+        `${String(d.getDate()).padStart(2, "0")} ${months[d.getMonth()]} ${d.getFullYear()}`;
+      if (!silent) {
+        updateStudio();
+        showToast("P.K.D. set to Today");
+      }
+    }
+
+    function setBestBefore(txt) {
+      document.getElementById("fldExpiry").value = txt;
+      updateStudio();
+    }
+
+    function autoBatchNumber() {
+      const d = new Date();
+      const yy = String(d.getFullYear()).slice(-2);
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const seq = String(Math.floor(10 + Math.random() * 89));
+      document.getElementById("fldBatch").value = `MN-${yy}${mm}-${seq}`;
+      updateStudio();
+      showToast("Batch number updated");
+    }
+
+    function saveAddressPref() {
+      try {
+        localStorage.setItem(KEYS.ADDRESS, document.getElementById("fldAddress").value);
+      } catch (e) {}
+    }
+
+    function fillNutritionFields(n) {
+      document.getElementById("nBasis").value = n.basis || "Per 100g (Approx.)";
+      document.getElementById("nEnergy").value = n.energy || "";
+      document.getElementById("nProtein").value = n.protein || "";
+      document.getElementById("nCarbs").value = n.carbs || "";
+      document.getElementById("nSugar").value = n.sugar || "";
+      document.getElementById("nFat").value = n.fat || "";
+      document.getElementById("nSatFat").value = n.satFat || "";
+      document.getElementById("nFiber").value = n.fiber || "";
+      document.getElementById("nSodium").value = n.sodium || "";
+      document.getElementById("nCustomName").value = n.cName || "";
+      document.getElementById("nCustomVal").value = n.cVal || "";
+    }
+
+    function applyNutriTemplate(key) {
+      const tpl = NUTRI_TEMPLATES[key];
+      if (!tpl) return;
+      fillNutritionFields(tpl);
+      if (key !== "empty") document.getElementById("chkShowNutri").checked = true;
+      updateStudio();
+      showToast(key === "empty" ? "Nutrition cleared" : "Nutrition template applied");
+    }
+
+    function pickColorTheme(bg, accent, border, text, el) {
+      studioState.colors = { bg, accent, border, text };
+      document.getElementById("clrBg").value = bg;
+      document.getElementById("clrAccent").value = accent;
+      document.getElementById("clrBorder").value = border;
+      document.getElementById("clrText").value = text;
+      document.querySelectorAll(".swatch-card").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      updateStudio();
+    }
+
+    function onCustomPickerInput() {
+      studioState.colors = {
+        bg: document.getElementById("clrBg").value,
+        accent: document.getElementById("clrAccent").value,
+        border: document.getElementById("clrBorder").value,
+        text: document.getElementById("clrText").value
+      };
+      document.querySelectorAll(".swatch-card").forEach(c => c.classList.remove("active"));
+      updateStudio();
+    }
+
+    function uploadCustomLogo(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        studioState.customLogo = ev.target.result;
+        try { localStorage.setItem(KEYS.LOGO, ev.target.result); } catch (err) {}
+        document.getElementById("logoModeDesc").textContent = "Using Saved Custom Logo Image";
+        document.getElementById("btnRestoreVectorLogo").style.display = "inline-block";
+        updateStudio();
+        showToast("Custom logo saved!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function restoreBuiltInLogo() {
+      studioState.customLogo = null;
+      try { localStorage.removeItem(KEYS.LOGO); } catch (err) {}
+      document.getElementById("logoModeDesc").textContent = "Using Built-in M-NATURAL Gold & Leaf Vector";
+      document.getElementById("btnRestoreVectorLogo").style.display = "none";
+      updateStudio();
+      showToast("Restored M-NATURAL Gold Leaf logo");
+    }
+
+    /* ==========================================================================
+       6. DATA SNAPSHOT & STICKER HTML BUILDER
+       ========================================================================== */
+    function captureStickerData() {
+      const mrpVal = parseFloat(document.getElementById("fldMrp").value);
+      const wtStr = document.getElementById("fldWeight").value.trim() || "250g";
+      const uspMode = document.getElementById("fldUspMode").value;
+      const uspText = computeUnitSalePrice(wtStr, mrpVal, uspMode);
+
+      return {
+        mode: studioState.mode,
+        widthMm: studioState.widthMm,
+        heightMm: studioState.heightMm,
+        colors: { ...studioState.colors },
+        customLogo: studioState.customLogo,
+        showLogo: document.getElementById("chkShowLogo").checked,
+        brandName: document.getElementById("fldBrandName").value.trim() || "M-NATURAL",
+        since: document.getElementById("fldSince").value.trim() || "Since 1976",
+        motto: document.getElementById("fldMotto").value.trim() || "TRUST OF GENERATIONS",
+        category: document.getElementById("fldCategory").value.trim() || "DRY FRUITS & NUTS",
+        product: document.getElementById("fldProduct").value.trim() || "PRODUCT NAME",
+        subtitle: document.getElementById("fldSubtitle").value.trim(),
+        highlight: document.getElementById("fldHighlight").value.trim(),
+        weight: wtStr,
+        mrp: isNaN(mrpVal) ? "0.00" : mrpVal.toFixed(2),
+        uspText: uspText,
+        squareShowWt: document.getElementById("chkSquareShowWt").checked,
+        pkd: document.getElementById("fldPkd").value.trim() || "Today",
+        expiry: document.getElementById("fldExpiry").value.trim() || "9 Months from PKD",
+        batch: document.getElementById("fldBatch").value.trim() || "MN-01",
+        fssai: document.getElementById("fldFssai").value.trim(),
+        address: document.getElementById("fldAddress").value.trim() || "M-NATURAL, New Seelampur, Delhi - 110053",
+        phone: document.getElementById("fldPhone").value.trim() || "+91 95203 24368",
+        email: document.getElementById("fldEmail").value.trim(),
+        ingredients: document.getElementById("fldIngredients").value.trim(),
+        allergen: document.getElementById("fldAllergen").value.trim(),
+        storage: document.getElementById("fldStorage").value.trim(),
+        qrUrl: document.getElementById("fldQrUrl").value.trim() || "https://m-natural-store.github.io/Store/",
+        showQr: document.getElementById("chkShowQr").checked,
+        showNutri: document.getElementById("chkShowNutri").checked,
+        nutri: {
+          basis: document.getElementById("nBasis").value.trim() || "Per 100g (Approx.)",
+          energy: document.getElementById("nEnergy").value.trim(),
+          protein: document.getElementById("nProtein").value.trim(),
+          carbs: document.getElementById("nCarbs").value.trim(),
+          sugar: document.getElementById("nSugar").value.trim(),
+          fat: document.getElementById("nFat").value.trim(),
+          satFat: document.getElementById("nSatFat").value.trim(),
+          fiber: document.getElementById("nFiber").value.trim(),
+          sodium: document.getElementById("nSodium").value.trim(),
+          cName: document.getElementById("nCustomName").value.trim(),
+          cVal: document.getElementById("nCustomVal").value.trim()
+        }
+      };
+    }
+
+    function isLightColor(hex) {
+      const c = hex.replace("#", "");
+      if (c.length !== 6) return false;
+      const r = parseInt(c.substr(0, 2), 16);
+      const g = parseInt(c.substr(2, 2), 16);
+      const b = parseInt(c.substr(4, 2), 16);
+      return ((r * 299 + g * 587 + b * 114) / 1000) > 155;
+    }
+
+    function buildNutriTableHtml(n) {
+      const pairs = [];
+      if (n.energy) pairs.push(["Energy", n.energy]);
+      if (n.protein) pairs.push(["Protein", n.protein]);
+      if (n.carbs) pairs.push(["Carbs", n.carbs]);
+      if (n.sugar) pairs.push(["Total Sugars", n.sugar]);
+      if (n.fat) pairs.push(["Total Fat", n.fat]);
+      if (n.satFat) pairs.push(["Sat. Fat", n.satFat]);
+      if (n.fiber) pairs.push(["Dietary Fiber", n.fiber]);
+      if (n.sodium) pairs.push(["Sodium", n.sodium]);
+      if (n.cName && n.cVal) pairs.push([n.cName, n.cVal]);
+      if (!pairs.length) return "";
+
+      let rows = "";
+      for (let i = 0; i < pairs.length; i += 2) {
+        const a = pairs[i];
+        const b = pairs[i + 1];
+        rows += `
+          <tr>
+            <td>${escapeHtml(a[0])}</td>
+            <td>${escapeHtml(a[1])}</td>
+            <td>${b ? escapeHtml(b[0]) : ""}</td>
+            <td>${b ? escapeHtml(b[1]) : ""}</td>
+          </tr>
+        `;
+      }
+      return `
+        <div class="nutri-panel tabular">
+          <div class="nutri-banner">
+            <span>Nutrition Information</span>
+            <span>${escapeHtml(n.basis)}</span>
+          </div>
+          <table class="nutri-tbl">${rows}</table>
+        </div>
+      `;
+    }
+
+    function renderStickerHtml(data, isPrint) {
+      const accentTxt = isLightColor(data.colors.accent) ? "#0f172a" : "#ffffff";
+      const qrSvg = OfflineQR.toSVG(data.qrUrl, "#0b1f44");
+      const vegMark = `<span class="veg-mark" title="100% Vegetarian"><span class="veg-dot"></span></span>`;
+
+      const fullLogoHtml = data.showLogo
+        ? (data.customLogo
+            ? `<img src="${data.customLogo}" alt="Logo" />`
+            : getBrandLogoSVG("full", data.brandName, data.since, data.motto))
+        : `<div style="font-weight:900;font-size:15px;color:${data.colors.border};">${escapeHtml(data.brandName)}</div>`;
+
+      const compactLogoHtml = data.showLogo
+        ? (data.customLogo
+            ? `<img src="${data.customLogo}" alt="Logo" />`
+            : getBrandLogoSVG("compact"))
+        : "";
+
+      const styleInline = `
+        --st-bg:${data.colors.bg};
+        --st-accent:${data.colors.accent};
+        --st-border:${data.colors.border};
+        --st-text:${data.colors.text};
+        --st-accent-text:${accentTxt};
+        ${isPrint ? `width:${data.widthMm}mm;height:${data.heightMm}mm;` : ""}
+      `;
+
+      const fssaiTag = data.fssai
+        ? `<span class="fssai-pill tabular"><strong>fssai</strong> Lic: ${escapeHtml(data.fssai)}</span>`
+        : "";
+
+      const nutriHtml = data.showNutri ? buildNutriTableHtml(data.nutri) : "";
+      const qrMini = data.showQr
+        ? `<div class="qr-mini-wrap">${qrSvg}<span class="qr-mini-lbl">Scan to Order</span></div>`
+        : "";
+
+      // MODE 1: FRONT BRAND SQUARE (Fits Top Golden Window of Pouch)
+      if (data.mode === "square") {
+        return `
+          <div class="sticker-unit mode-square" style="${styleInline}">
+            <div class="sq-top-bar">
+              <span class="sq-cat-pill">${escapeHtml(data.category)}</span>
+              ${vegMark}
+            </div>
+            <div class="sq-logo-wrap">${fullLogoHtml}</div>
+            <div class="sq-title-block">
+              <div class="sq-main-title">${escapeHtml(data.product)}</div>
+              ${data.subtitle ? `<div class="sq-sub-title">${escapeHtml(data.subtitle)}</div>` : ""}
+            </div>
+            ${data.highlight ? `<div class="sq-highlight-ribbon">${escapeHtml(data.highlight)}</div>` : ""}
+            ${data.squareShowWt ? `
+              <div class="sq-mini-footer tabular">
+                <span>NET WT: ${escapeHtml(data.weight)}</span>
+                <span>MRP: ₹${escapeHtml(data.mrp)}</span>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      // MODE 2: NET WEIGHT & PRICE BADGE (Metallic Gold Double-Border Pouch Badge)
+      if (data.mode === "weight") {
+        return `
+          <div class="sticker-unit mode-weight tabular" style="${styleInline}">
+            <div class="wt-badge-kicker">NET WEIGHT</div>
+            <div class="wt-badge-big">${escapeHtml(data.weight)}</div>
+            <div class="wt-badge-mrp">MRP: ₹${escapeHtml(data.mrp)} ${escapeHtml(data.uspText)}</div>
+          </div>
+        `;
+      }
+
+      // MODE 3: BACK FSSAI & INFO LABEL (Fits White Rectangular Back Panel of Pouch)
+      if (data.mode === "back") {
+        return `
+          <div class="sticker-unit mode-back" style="${styleInline}">
+            <div class="back-header-row">
+              <div>
+                <div class="back-title">${escapeHtml(data.product)}</div>
+                <div class="back-sub">${escapeHtml(data.brandName)} • ${escapeHtml(data.since)} • ${escapeHtml(data.category)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:4px;">
+                ${fssaiTag}
+                ${vegMark}
+              </div>
+            </div>
+
+            <div class="back-body-grid">
+              <div>
+                <table class="kv-table tabular">
+                  <tr><td>Net Weight:</td><td>${escapeHtml(data.weight)}</td></tr>
+                  <tr><td>M.R.P.:</td><td>₹${escapeHtml(data.mrp)} <span style="font-size:5.6px;font-weight:700;">(Incl. all taxes) ${escapeHtml(data.uspText)}</span></td></tr>
+                  <tr><td>P.K.D.:</td><td>${escapeHtml(data.pkd)}</td></tr>
+                  <tr><td>Best Before:</td><td>${escapeHtml(data.expiry)}</td></tr>
+                  <tr><td>Batch No.:</td><td>${escapeHtml(data.batch)}</td></tr>
+                </table>
+                <div class="legal-notes-box">
+                  ${data.ingredients ? `<div><strong>Ingredients:</strong> ${escapeHtml(data.ingredients)}</div>` : ""}
+                  ${data.allergen ? `<div><strong>Allergen:</strong> ${escapeHtml(data.allergen)}</div>` : ""}
+                </div>
+              </div>
+
+              <div>
+                ${nutriHtml || `<div class="legal-notes-box">${escapeHtml(data.storage)}</div>`}
+              </div>
+            </div>
+
+            <div class="back-bottom-row">
+              <div style="text-align:left;">
+                <div><strong>Packed & Marketed By:</strong> ${escapeHtml(data.address)}</div>
+                <div><strong>Customer Care / WhatsApp:</strong> ${escapeHtml(data.phone)} ${data.email ? `• ${escapeHtml(data.email)}` : ""}</div>
+                ${data.storage ? `<div style="opacity:0.85;">${escapeHtml(data.storage)}</div>` : ""}
+              </div>
+              ${qrMini}
+            </div>
+          </div>
+        `;
+      }
+
+      // MODE 4: COMPLETE ALL-IN-ONE LABEL
+      return `
+        <div class="sticker-unit mode-full" style="${styleInline}">
+          <div class="full-top-banner">
+            <div class="full-logo-row">
+              ${compactLogoHtml}
+              <div>
+                <div class="full-brand-h">${escapeHtml(data.brandName)}</div>
+                <div class="full-brand-sub">${escapeHtml(data.since)} • ${escapeHtml(data.motto)}</div>
+              </div>
+            </div>
+            ${vegMark}
+          </div>
+
+          <div class="full-prod-section">
+            <div class="full-prod-h">${escapeHtml(data.product)}</div>
+            ${data.subtitle ? `<div class="full-prod-s">${escapeHtml(data.subtitle)}</div>` : ""}
+          </div>
+
+          <div class="full-wt-mrp-bar tabular">
+            <div class="pill-wt">NET WT: ${escapeHtml(data.weight)}</div>
+            <div class="box-price">
+              <div style="font-size:9.5px;font-weight:900;">MRP: ₹${escapeHtml(data.mrp)}</div>
+              <div style="font-size:5.6px;font-weight:700;">(Incl. all taxes) ${escapeHtml(data.uspText)}</div>
+            </div>
+          </div>
+
+          <div class="full-mid-grid" style="${data.showQr ? "" : "grid-template-columns:1fr;"}">
+            <div class="full-meta-txt tabular">
+              <div><strong>P.K.D.:</strong> ${escapeHtml(data.pkd)} • <strong>Batch:</strong> ${escapeHtml(data.batch)}</div>
+              <div><strong>Best Before:</strong> ${escapeHtml(data.expiry)}</div>
+              ${data.ingredients ? `<div><strong>Ingredients:</strong> ${escapeHtml(data.ingredients)}</div>` : ""}
+              ${fssaiTag}
+            </div>
+            ${qrMini}
+          </div>
+
+          ${nutriHtml ? `<div style="padding:1px 8px;">${nutriHtml}</div>` : ""}
+
+          <div class="full-addr-txt">
+            <strong>Packed & Marketed By:</strong> ${escapeHtml(data.address)}
+          </div>
+
+          <div class="full-bottom-bar tabular">
+            WhatsApp Orders & Care: ${escapeHtml(data.phone)}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateStudio() {
+      const data = captureStickerData();
+      const target = document.getElementById("liveStickerPreview");
+      const holder = document.createElement("div");
+      holder.innerHTML = renderStickerHtml(data, false).trim();
+      const node = holder.firstElementChild;
+
+      target.className = node.className;
+      target.setAttribute("style", node.getAttribute("style"));
+      target.innerHTML = node.innerHTML;
+      applyPreviewBoxScale();
+    }
+
+    /* ==========================================================================
+       7. MULTI-STICKER A4 SHEET QUEUE & PRINT ENGINE
+       ========================================================================== */
+    function addStickerToQueue(count) {
+      const snap = captureStickerData();
+      studioState.queue.push({
+        id: Date.now() + Math.random(),
+        qty: count,
+        data: snap
+      });
+      renderQueue();
+      showToast(`Added ${count}× ${snap.product} (${snap.widthMm}×${snap.heightMm}mm)`);
+    }
+
+    function removeQueueItem(idx) {
+      studioState.queue.splice(idx, 1);
+      renderQueue();
+    }
+
+    function clearQueue() {
+      studioState.queue = [];
+      renderQueue();
+      showToast("Print queue cleared");
+    }
+
+    function renderQueue() {
+      const box = document.getElementById("queueListBox");
+      const totalLbl = document.getElementById("lblQueueTotal");
+      let sum = 0;
+
+      if (!studioState.queue.length) {
+        totalLbl.textContent = "0";
+        box.innerHTML = `<div style="font-size:11px;color:#94a3b8;text-align:center;padding:8px;">Queue empty. Tap +1, +4, +8 or Print A4 Sheet directly.</div>`;
+        return;
+      }
+
+      box.innerHTML = studioState.queue.map((item, idx) => {
+        sum += item.qty;
+        const d = item.data;
+        return `
+          <div class="queue-row tabular">
+            <span>${item.qty}× <strong>${escapeHtml(d.product)}</strong> (${escapeHtml(d.weight)}) • ${d.widthMm}×${d.heightMm}mm</span>
+            <button type="button" style="border:none;background:#fee2e2;color:#b91c1c;border-radius:6px;padding:3px 7px;font-weight:900;cursor:pointer;" onclick="removeQueueItem(${idx})">✕</button>
+          </div>
+        `;
+      }).join("");
+      totalLbl.textContent = String(sum);
+    }
+
+    function printFullPageOfCurrent() {
+      const snap = captureStickerData();
+      const cols = Math.max(1, Math.floor(190 / (snap.widthMm + 4)));
+      const rows = Math.max(1, Math.floor(276 / (snap.heightMm + 4)));
+      const fit = cols * rows;
+
+      const sheet = document.getElementById("a4PrintContainer");
+      sheet.style.gap = "4mm";
+      let html = "";
+      for (let i = 0; i < fit; i++) {
+        html += renderStickerHtml(snap, true);
+      }
+      sheet.innerHTML = html;
+      setTimeout(() => window.print(), 140);
+    }
+
+    function printA4Queue() {
+      if (!studioState.queue.length) {
+        printFullPageOfCurrent();
+        return;
+      }
+      const sheet = document.getElementById("a4PrintContainer");
+      sheet.style.gap = "4mm";
+      let html = "";
+      studioState.queue.forEach(item => {
+        for (let i = 0; i < item.qty; i++) {
+          html += renderStickerHtml(item.data, true);
+        }
+      });
+      sheet.innerHTML = html;
+      setTimeout(() => window.print(), 140);
+    }
+
+    /* ==========================================================================
+       8. SINGLE STICKER HD PNG EXPORT (300+ DPI Canvas)
+       ========================================================================== */
+    function downloadSingleHDImage() {
+      const d = captureStickerData();
+      const pxPerMm = 14; // ~355 DPI crisp print resolution
+      const W = Math.round(d.widthMm * pxPerMm);
+      const H = Math.round(d.heightMm * pxPerMm);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      const accentTxt = isLightColor(d.colors.accent) ? "#0f172a" : "#ffffff";
+
+      // Background & Double Gold Frame
+      ctx.fillStyle = d.colors.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = d.colors.border;
+      ctx.lineWidth = Math.max(6, Math.min(W, H) * 0.014);
+      ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, W - ctx.lineWidth, H - ctx.lineWidth);
+
+      const inset = Math.min(W, H) * 0.025;
+      ctx.lineWidth = Math.max(2, Math.min(W, H) * 0.004);
+      ctx.strokeRect(inset, inset, W - inset * 2, H - inset * 2);
+
+      function drawLogoEmblem(cx, topY, scale) {
+        ctx.save();
+        ctx.translate(cx, topY);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = d.colors.border;
+        ctx.beginPath();
+        ctx.moveTo(-44, 48); ctx.lineTo(-44, 0); ctx.lineTo(-30, 0);
+        ctx.lineTo(0, 34); ctx.lineTo(30, 0); ctx.lineTo(44, 0);
+        ctx.lineTo(44, 48); ctx.lineTo(32, 48); ctx.lineTo(32, 16);
+        ctx.lineTo(0, 50); ctx.lineTo(-32, 16); ctx.lineTo(-32, 48);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#2e8b3c";
+        ctx.beginPath();
+        ctx.moveTo(0, 44);
+        ctx.bezierCurveTo(4, 20, 22, 6, 52, 0);
+        ctx.bezierCurveTo(44, 24, 24, 34, 2, 36);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(1, 42);
+        ctx.quadraticCurveTo(22, 22, 48, 3);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawQrCanvas(x, y, size) {
+        if (!d.showQr) return;
+        const qr = OfflineQR.encode(d.qrUrl);
+        const n = qr.moduleCount;
+        const pad = 2;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(x, y, size, size);
+        ctx.strokeStyle = d.colors.border;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, size, size);
+
+        const cell = (size - 12) / (n + pad * 2);
+        ctx.fillStyle = "#0b1f44";
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect(x + 6 + (c + pad) * cell, y + 6 + (r + pad) * cell, Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+      }
+
+      if (d.mode === "weight") {
+        ctx.fillStyle = d.colors.accent;
+        ctx.fillRect(W * 0.2, H * 0.14, W * 0.6, H * 0.18);
+        ctx.fillStyle = d.colors.border;
+        ctx.textAlign = "center";
+        ctx.font = `900 ${Math.round(H * 0.11)}px -apple-system, sans-serif`;
+        ctx.fillText("NET WEIGHT", W / 2, H * 0.27);
+
+        ctx.fillStyle = d.colors.text;
+        ctx.font = `900 ${Math.round(H * 0.34)}px -apple-system, sans-serif`;
+        ctx.fillText(d.weight, W / 2, H * 0.66);
+
+        ctx.font = `800 ${Math.round(H * 0.10)}px -apple-system, sans-serif`;
+        ctx.fillText(`MRP: ₹${d.mrp} ${d.uspText}`, W / 2, H * 0.86);
+      } else if (d.mode === "square") {
+        ctx.fillStyle = d.colors.accent;
+        ctx.fillRect(W * 0.07, H * 0.06, W * 0.56, H * 0.075);
+        ctx.fillStyle = accentTxt;
+        ctx.textAlign = "center";
+        ctx.font = `800 ${Math.round(H * 0.032)}px -apple-system, sans-serif`;
+        ctx.fillText(d.category.toUpperCase(), W * 0.35, H * 0.11);
+
+        drawLogoEmblem(W / 2, H * 0.16, W / 240);
+        ctx.fillStyle = "#9c7021";
+        ctx.font = `700 ${Math.round(H * 0.085)}px Georgia, serif`;
+        ctx.fillText(d.brandName, W / 2, H * 0.45);
+        ctx.font = `600 ${Math.round(H * 0.044)}px Georgia, serif`;
+        ctx.fillText(d.since, W / 2, H * 0.515);
+        ctx.font = `800 ${Math.round(H * 0.031)}px -apple-system, sans-serif`;
+        ctx.fillText(d.motto, W / 2, H * 0.565);
+
+        ctx.fillStyle = d.colors.text;
+        ctx.font = `900 ${Math.round(H * 0.056)}px -apple-system, sans-serif`;
+        ctx.fillText(d.product, W / 2, H * 0.67);
+
+        if (d.subtitle) {
+          ctx.font = `italic 700 ${Math.round(H * 0.035)}px Georgia, serif`;
+          ctx.fillText(d.subtitle, W / 2, H * 0.725);
+        }
+
+        if (d.highlight) {
+          ctx.fillStyle = d.colors.accent;
+          ctx.fillRect(W * 0.08, H * 0.77, W * 0.84, H * 0.08);
+          ctx.fillStyle = d.colors.border;
+          ctx.font = `900 ${Math.round(H * 0.032)}px -apple-system, sans-serif`;
+          ctx.fillText(d.highlight, W / 2, H * 0.822);
+        }
+
+        if (d.squareShowWt) {
+          ctx.fillStyle = d.colors.text;
+          ctx.textAlign = "left";
+          ctx.font = `900 ${Math.round(H * 0.036)}px -apple-system, sans-serif`;
+          ctx.fillText(`NET WT: ${d.weight}`, W * 0.08, H * 0.92);
+          ctx.textAlign = "right";
+          ctx.fillText(`MRP: ₹${d.mrp}`, W * 0.92, H * 0.92);
+        }
+      } else {
+        const headH = H * 0.14;
+        ctx.fillStyle = d.colors.accent;
+        ctx.fillRect(0, 0, W, headH);
+        ctx.fillStyle = accentTxt;
+        ctx.textAlign = "left";
+        ctx.font = `900 ${Math.round(headH * 0.45)}px Georgia, serif`;
+        ctx.fillText(d.brandName, W * 0.05, headH * 0.54);
+        ctx.fillStyle = d.colors.border;
+        ctx.font = `800 ${Math.round(headH * 0.22)}px -apple-system, sans-serif`;
+        ctx.fillText(`${d.since} • ${d.motto}`, W * 0.05, headH * 0.84);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = d.colors.text;
+        ctx.font = `900 ${Math.round(H * 0.05)}px -apple-system, sans-serif`;
+        ctx.fillText(d.product, W / 2, headH + H * 0.075);
+
+        ctx.textAlign = "left";
+        ctx.font = `800 ${Math.round(H * 0.03)}px -apple-system, sans-serif`;
+        ctx.fillText(`Net Weight: ${d.weight}   |   MRP: ₹${d.mrp} ${d.uspText}`, W * 0.05, headH + H * 0.145);
+        ctx.fillText(`P.K.D.: ${d.pkd}   |   Best Before: ${d.expiry}`, W * 0.05, headH + H * 0.205);
+        ctx.fillText(`Batch: ${d.batch}   |   FSSAI: ${d.fssai}`, W * 0.05, headH + H * 0.265);
+        if (d.ingredients) {
+          ctx.font = `700 ${Math.round(H * 0.025)}px -apple-system, sans-serif`;
+          ctx.fillText(`Ingredients: ${d.ingredients}`, W * 0.05, headH + H * 0.325);
+        }
+
+        const qrSz = Math.min(W * 0.22, H * 0.24);
+        drawQrCanvas(W * 0.72, headH + H * 0.12, qrSz);
+
+        ctx.textAlign = "center";
+        ctx.font = `700 ${Math.round(H * 0.024)}px -apple-system, sans-serif`;
+        ctx.fillText(`Packed & Marketed By: ${d.address}`, W / 2, H * 0.88);
+
+        const footH = H * 0.08;
+        ctx.fillStyle = d.colors.accent;
+        ctx.fillRect(0, H - footH, W, footH);
+        ctx.fillStyle = accentTxt;
+        ctx.font = `800 ${Math.round(footH * 0.44)}px -apple-system, sans-serif`;
+        ctx.fillText(`Customer Care / WhatsApp: ${d.phone}`, W / 2, H - footH * 0.32);
+      }
+
+      const link = document.createElement("a");
+      const slug = d.product.replace(/[^a-z0-9]/gi, "_");
+      link.download = `M-NATURAL_${slug}_${d.weight}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("HD Sticker PNG Downloaded!");
+    }
+
+    /* ==========================================================================
+       9. SAVED PRODUCT PROFILES (localStorage)
+       ========================================================================== */
+    function getSavedProfiles() {
+      try {
+        return JSON.parse(localStorage.getItem(KEYS.PROFILES) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateSavedProfilesCount() {
+      const list = getSavedProfiles();
+      const btn = document.getElementById("btnProfilesCount");
+      if (btn) btn.textContent = `Saved (${list.length})`;
+    }
+
+    function saveCurrentProfile() {
+      const snap = captureStickerData();
+      const list = getSavedProfiles();
+      list.unshift({
+        id: Date.now(),
+        label: `${snap.product} (${snap.weight})`,
+        data: snap
+      });
+      try {
+        localStorage.setItem(KEYS.PROFILES, JSON.stringify(list.slice(0, 30)));
+        updateSavedProfilesCount();
+        showToast(`Saved "${snap.product}" profile!`);
+      } catch (e) {
+        showToast("Storage limit reached");
+      }
+    }
+
+    function openProfilesModal() {
+      const list = getSavedProfiles();
+      const box = document.getElementById("profilesListContainer");
+      if (!list.length) {
+        box.innerHTML = `<div style="text-align:center;color:#64748b;font-size:13px;padding:18px;">No saved profiles yet. Customize any product and tap "+ Save Profile".</div>`;
+      } else {
+        box.innerHTML = list.map((p, idx) => `
+          <div class="queue-row">
+            <div>
+              <div style="font-size:13px;font-weight:900;">${escapeHtml(p.label)}</div>
+              <div style="font-size:10.5px;color:#64748b;">MRP ₹${p.data.mrp} • ${p.data.widthMm}×${p.data.heightMm}mm</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-small" style="padding:6px 10px;" onclick="loadSavedProfile(${idx})">Load</button>
+              <button type="button" class="btn-small" style="padding:6px 9px;background:#fee2e2;color:#b91c1c;" onclick="deleteSavedProfile(${idx})">✕</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("profilesModal").classList.add("open");
+    }
+
+    function loadSavedProfile(idx) {
+      const list = getSavedProfiles();
+      const entry = list[idx];
+      if (!entry) return;
+      const d = entry.data;
+
+      studioState.mode = d.mode;
+      studioState.widthMm = d.widthMm;
+      studioState.heightMm = d.heightMm;
+      studioState.colors = { ...d.colors };
+
+      document.getElementById("fldBrandName").value = d.brandName;
+      document.getElementById("fldSince").value = d.since;
+      document.getElementById("fldMotto").value = d.motto;
+      document.getElementById("fldCategory").value = d.category;
+      document.getElementById("fldProduct").value = d.product;
+      document.getElementById("fldSubtitle").value = d.subtitle;
+      document.getElementById("fldHighlight").value = d.highlight;
+      document.getElementById("fldWeight").value = d.weight;
+      document.getElementById("fldMrp").value = parseFloat(d.mrp) || 0;
+      document.getElementById("chkSquareShowWt").checked = !!d.squareShowWt;
+      document.getElementById("fldPkd").value = d.pkd;
+      document.getElementById("fldExpiry").value = d.expiry;
+      document.getElementById("fldBatch").value = d.batch;
+      document.getElementById("fldFssai").value = d.fssai;
+      document.getElementById("fldAddress").value = d.address;
+      document.getElementById("fldPhone").value = d.phone;
+      document.getElementById("fldEmail").value = d.email || "";
+      document.getElementById("fldIngredients").value = d.ingredients || "";
+      document.getElementById("fldAllergen").value = d.allergen || "";
+      document.getElementById("fldStorage").value = d.storage || "";
+      document.getElementById("fldQrUrl").value = d.qrUrl;
+      document.getElementById("chkShowQr").checked = d.showQr !== false;
+      document.getElementById("chkShowNutri").checked = d.showNutri !== false;
+
+      if (d.nutri) fillNutritionFields(d.nutri);
+
+      document.getElementById("clrBg").value = d.colors.bg;
+      document.getElementById("clrAccent").value = d.colors.accent;
+      document.getElementById("clrBorder").value = d.colors.border;
+      document.getElementById("clrText").value = d.colors.text;
+
+      setSizeMm(d.widthMm, d.heightMm, true);
+      renderQuickPresets();
+      renderCategoryChips();
+      updateStudio();
+      closeProfilesModal();
+      showToast(`Loaded ${entry.label}`);
+    }
+
+    function deleteSavedProfile(idx) {
+      const list = getSavedProfiles();
+      list.splice(idx, 1);
+      localStorage.setItem(KEYS.PROFILES, JSON.stringify(list));
+      updateSavedProfilesCount();
+      openProfilesModal();
+    }
+
+    function closeProfilesModal() {
+      document.getElementById("profilesModal").classList.remove("open");
+    }
+  </script>
+</body>
+</html>
